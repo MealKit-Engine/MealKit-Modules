@@ -97,10 +97,21 @@
     "timer",
     "ui"
    ],
-   "icon": "",
+   "icon": "timer",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "1eda7c7a876919c7ae65abc802f87935442f8723",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
