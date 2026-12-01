@@ -115,6 +115,34 @@
    ]
   },
   {
+   "name": "dialogue",
+   "repo": "https://github.com/KingProtea99/module-dialogue",
+   "author": "KingProtea99",
+   "title": "Dialogue",
+   "summary": "Conversations from .dialogue scripts: choices, flags and events, typewriter reveal and a dialogue box .ui",
+   "tags": [
+    "gameplay",
+    "ui",
+    "dialogue"
+   ],
+   "icon": "ui",
+   "license": "MIT",
+   "latest": "0.2.0",
+   "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "7ed58590f9b809d8afac37b8c1605b6c4cdd2695",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "effects",
    "repo": "https://github.com/KingProtea99/module-effects",
    "author": "KingProtea99",
