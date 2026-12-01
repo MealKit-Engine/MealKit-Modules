@@ -1,0 +1,4 @@
+@format module-entry 1
+name dialogue
+repo https://github.com/KingProtea99/module-dialogue
+author KingProtea99
