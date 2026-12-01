@@ -352,8 +352,56 @@
    ],
    "icon": "menu",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "06bad6538926474c686b5e5af9338f63c4e8196c",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "ui"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "loc"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "settings"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "input"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "session"
+      },
+      {
+       "name": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
