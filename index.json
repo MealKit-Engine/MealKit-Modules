@@ -99,8 +99,19 @@
    ],
    "icon": "timer",
    "license": "MIT",
-   "latest": "0.1.1",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "f5f90b71fa6304bad5828b03b9e8f3eb33521348",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -218,8 +229,19 @@
    ],
    "icon": "health",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "6bf36867adee61d636230050a4de98e6edb0e7e6",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -296,8 +318,19 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "09e7bf64c71e0cdfa027c44f989304b592f0e6f8",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
