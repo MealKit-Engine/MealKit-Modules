@@ -1,0 +1,4 @@
+@format module-entry 1
+name minimap
+repo https://github.com/KingProtea99/module-minimap
+author KingProtea99
