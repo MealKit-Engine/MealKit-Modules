@@ -318,8 +318,19 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.4.0",
    "versions": [
+    {
+     "version": "0.4.0",
+     "tag": "v0.4.0",
+     "commit": "59a321630edf2a8bc7a2e9eb938ea3d98a2dc4a1",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -396,8 +407,56 @@
    ],
    "icon": "menu",
    "license": "MIT",
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "0053b6c11c614c41522b9ea06112e44d035a7346",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "ui"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "loc"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "settings"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "input"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "session"
+      },
+      {
+       "name": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
