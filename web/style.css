@@ -13,7 +13,7 @@
   --accent: #e0835a; --ok: #6cc07a; --bad: #f2867e; --code: #2a2723;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--accent); }
 header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
