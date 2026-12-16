@@ -13,8 +13,19 @@
    ],
    "icon": "ai",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "f25228906e744d0da45f001e8a9d8ec151f4e4ba",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
