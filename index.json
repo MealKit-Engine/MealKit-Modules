@@ -6,15 +6,26 @@
    "repo": "https://github.com/KingProtea99/module-ai",
    "author": "KingProtea99",
    "title": "Game AI",
-   "summary": "Utility scoring, enum state machine brain, sight and hearing perception, nav grid route following, path patrol, debug drawing",
+   "summary": "Utility scoring, enum state machine brain, sight and hearing perception, nav grid and navmesh route following, path patrol, debug drawing",
    "tags": [
     "gameplay",
     "ai"
    ],
    "icon": "ai",
    "license": "MIT",
-   "latest": "0.2.1",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "d220287970646c4176dc48cf8274079bfba5226f",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.1",
      "tag": "v0.2.1",
@@ -63,8 +74,38 @@
    ],
    "icon": "camera",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "076dd3b1ccfce521819f6f4e4e2f8d77c8e6051d",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "camera"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "input"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "render"
+      },
+      {
+       "name": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -187,8 +228,26 @@
    ],
    "icon": "combat",
    "license": "MIT",
-   "latest": "0.1.1",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "81fdeece159761ec8c3e8461a8ea7212a214411b",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "tags"
+      },
+      {
+       "name": "stats"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -319,8 +378,32 @@
    ],
    "icon": "flag",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "b85cb3a82167bb9ce669b2f77d991bbe24317328",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "sim"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "session"
+      },
+      {
+       "name": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -475,8 +558,56 @@
    ],
    "icon": "menu",
    "license": "MIT",
-   "latest": "0.1.2",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "95cdb5073ceabc839ac439cb2841c3365e444a85",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "ui"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "loc"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "settings"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "input"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "session"
+      },
+      {
+       "name": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.2",
      "tag": "v0.1.2",
