@@ -47,7 +47,7 @@ Pass "module.txt: $name $($info["version"]), engine $($info["engine"])"
 $stage = Join-Path $Build "modules/$name"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
-foreach ($item in @("module.txt", "sim", "view", "app", "assets", "docs")) {
+foreach ($item in @("module.txt", "sim", "view", "app", "editor", "assets", "docs")) {
     $src = Join-Path $Module $item
     if (Test-Path $src) { Copy-Item $src $stage -Recurse }
 }
@@ -60,7 +60,7 @@ foreach ($dep in @("$($info["requires"])" -split "\s+" | Where-Object { $_ -matc
     $depStage = Join-Path $Build "modules/$dep"
     if (Test-Path $depStage) { Remove-Item $depStage -Recurse -Force }
     New-Item -ItemType Directory -Force $depStage | Out-Null
-    foreach ($item in @("module.txt", "sim", "view", "app", "assets")) {
+    foreach ($item in @("module.txt", "sim", "view", "app", "editor", "assets")) {
         $src = Join-Path $depDir $item
         if (Test-Path $src) { Copy-Item $src $depStage -Recurse }
     }

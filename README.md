@@ -23,7 +23,7 @@ python tools/new_module.py <name> <folder> --author "<you>" --owner <github owne
 
 `--engine` sets `engine` in `module.txt` and `docs/index.md` (the script's default is `0.5`, so pass `--engine 0.9` for the current engine).
 
-Write the code in `sim/` (deterministic, takes only the module's own state), `view/`, `app/` (screens and session code the game calls from its own `app/`, engine 0.9.8+) and `assets/` (with `assets/strings/<lang>.txt` for the module's text), document it in `docs/index.md`, then push and tag `v0.1.0` (same as `version` in `module.txt`). The template's `.github/workflows/ci.yml` runs the shared CI on every push.
+Write the code in `sim/` (deterministic, takes only the module's own state), `view/`, `app/` (screens and session code the game calls from its own `app/`, engine 0.9.8+), `editor/` (the module's own editor windows and its demo, engine 0.9.56+) and `assets/` (with `assets/strings/<lang>.txt` for the module's text), document it in `docs/index.md`, then push and tag `v0.1.0` (same as `version` in `module.txt`). The template's `.github/workflows/ci.yml` runs the shared CI on every push.
 
 Check locally the same way CI does (with a compiler environment, for example a Visual Studio x64 prompt):
 

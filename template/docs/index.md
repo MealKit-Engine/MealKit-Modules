@@ -6,6 +6,10 @@ One paragraph: what this module gives a game, and when to use it.
 - State: `mymodule::Counter`
 - Simulation: `sim/Counter.h`, screen: `view/CounterView.h`
 
+## In the editor
+
+[Modules] > mymodule > **Demo**, once the project's game code is built. Show it here with a picture: `![The demo](images/demo.png)`.
+
 ## Adding
 
 ```
