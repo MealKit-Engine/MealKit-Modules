@@ -13,8 +13,19 @@
    ],
    "icon": "ai",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.4.0",
    "versions": [
+    {
+     "version": "0.4.0",
+     "tag": "v0.4.0",
+     "commit": "cf3300f0d28906499c94bded9b8eb8ad9556625d",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -74,8 +85,38 @@
    ],
    "icon": "camera",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "45dec39087d93383316d1c86751333d9d69c4806",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "camera"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "input"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "render"
+      },
+      {
+       "name": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -151,8 +192,19 @@
    ],
    "icon": "timer",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "08b7c94f58f340decf0d4298d7f4a43a3052e444",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -201,8 +253,19 @@
    ],
    "icon": "ui",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "4209fac2bc02c7e07771696f50344d0a01f269b4",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -228,8 +291,26 @@
    ],
    "icon": "combat",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "e9de0133afc2540c8808d5bd9ca08ff3943cb868",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "tags"
+      },
+      {
+       "name": "stats"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -299,8 +380,19 @@
    ],
    "icon": "health",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.4.0",
    "versions": [
+    {
+     "version": "0.4.0",
+     "tag": "v0.4.0",
+     "commit": "d21afaa0ee2e9269f623af0370c9a6edc1f3e121",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -350,8 +442,19 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "fad0c75cbabadba019f1eeda8e6470cda10a1f3d",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -378,8 +481,32 @@
    ],
    "icon": "flag",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "8ff4751951ef63db56305021d3785de0f336d5c8",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "sim"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "session"
+      },
+      {
+       "name": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -443,8 +570,19 @@
    ],
    "icon": "map",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "5e018fbe7ddbe0a4859785bd700596918fe0bac3",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -469,8 +607,19 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.4.0",
+   "latest": "0.5.0",
    "versions": [
+    {
+     "version": "0.5.0",
+     "tag": "v0.5.0",
+     "commit": "73b8c9eafc96e153e7d74ce81f6a51a7f18421e3",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.4.0",
      "tag": "v0.4.0",
@@ -529,8 +678,19 @@
    ],
    "icon": "map",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "f12da9309fe0ebda05d44bf81c04f733cc18875e",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -558,8 +718,56 @@
    ],
    "icon": "menu",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.3.0",
    "versions": [
+    {
+     "version": "0.3.0",
+     "tag": "v0.3.0",
+     "commit": "72b7e7954e2b4be29f6f9e8945710e6544091609",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "ui"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "loc"
+      },
+      {
+       "name": "0.2"
+      },
+      {
+       "name": "settings"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "input"
+      },
+      {
+       "name": "0.1"
+      },
+      {
+       "name": "session"
+      },
+      {
+       "name": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -766,8 +974,19 @@
    ],
    "icon": "combat",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "cc0e9885dc9f135792f7e10d7aa16722fd80048e",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -793,8 +1012,19 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "a395cded8dbd8d048c05b1799906d93905032df9",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
