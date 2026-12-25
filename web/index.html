@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MealKit Modules</title>
+<meta name="description" content="Ready-made parts for MealKit games: search the modules, read their docs and add one with a single command.">
+<meta name="theme-color" content="#101214">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 <!-- Module docs are other people's repo content, so they're rendered with marked and filtered with DOMPurify -->
@@ -11,15 +14,35 @@
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="#/">MealKit Modules</a>
-  <nav>
-    <a href="https://github.com/MealKit-Engine/MealKit-Modules#register-a-module">Register a module</a>
-    <a href="https://github.com/MealKit-Engine/MealKit-Modules">GitHub</a>
-  </nav>
+<!-- The header, the colors and the sizes are the main site's (mealkit-engine.github.io). app.js puts in the words and links of the language. -->
+<header class="mk-head">
+  <div class="mk-bar">
+    <a class="mk-brand" id="home" href="https://mealkit-engine.github.io/"><img src="logo.svg" alt="" width="32" height="32">MealKit</a>
+    <div class="mk-menu" id="mk-menu">
+      <nav class="mk-nav" data-label="menu">
+        <a id="download" data-text="download" href="https://mealkit-engine.github.io/download/">Download</a>
+        <a id="docs" data-text="docs" href="https://mealkit.readthedocs.io/en/latest/">Docs</a>
+        <a data-text="modules" href="#/" aria-current="page">Modules</a>
+      </nav>
+    </div>
+    <details class="mk-lang" id="mk-lang">
+      <summary class="mk-tool" data-label="language"><svg aria-hidden="true"><use href="icons.svg#loc"/></svg></summary>
+      <ul>
+        <li><a href="?lang=en" lang="en" data-lang="en">English<svg aria-hidden="true"><use href="icons.svg#check"/></svg></a></li>
+        <li><a href="?lang=ko" lang="ko" data-lang="ko">한국어<svg aria-hidden="true"><use href="icons.svg#check"/></svg></a></li>
+      </ul>
+    </details>
+    <a class="mk-tool" href="https://github.com/MealKit-Engine/MealKit" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="icons.svg#github"/></svg></a>
+    <button class="mk-tool mk-menu-button" id="mk-menu-button" type="button" data-label="menu" aria-expanded="false" aria-controls="mk-menu"><svg aria-hidden="true"><use href="icons.svg#menu"/></svg></button>
+  </div>
 </header>
-<main id="app"><p class="muted">Loading…</p></main>
-<footer>Every module is listed the same way; there are no official modules. CI does not review module code: read what you add.</footer>
+<main id="app"></main>
+<footer>
+  <div>
+    <p data-text="notice">Every module is listed the same way; there are no official modules. CI does not review module code: read what you add.</p>
+    <a data-text="registry" href="https://github.com/MealKit-Engine/MealKit-Modules">Registry on GitHub</a>
+  </div>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>
