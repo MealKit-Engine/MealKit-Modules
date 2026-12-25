@@ -110,6 +110,17 @@ def read_entry(path, errors, allow_local):
     return {"name": name, "repo": repo, "author": author, "owner": owner, "where": where}
 
 
+def parse_requires(words):
+    """'camera 0.1 input' -> [{name: camera, version: 0.1}, {name: input}]: a number is the minimum version of the name before it."""
+    requires = []
+    for word in words:
+        if word[0].isdigit() and requires:
+            requires[-1]["version"] = word
+        else:
+            requires.append({"name": word})
+    return requires
+
+
 def check_version(entry, tag, commit, work, errors):
     """Fetches one tag and looks at module.txt/LICENSE/docs/index.md. A version entry if valid, otherwise None."""
     where = f"{entry['where']} {tag}"
@@ -142,12 +153,8 @@ def check_version(entry, tag, commit, work, errors):
         return None
     if not re.match(r"^[a-z][a-z0-9_-]*$", kv.get("icon", "x")):
         errors.add(where, "icon must be one lowercase keyword (docs/MODULES.md \"module.txt\")"); return None
-    requires = []
-    for req in kv.get("requires", "").split():
-        rname, _, rver = req.partition("@")
-        requires.append({"name": rname, "version": rver} if rver else {"name": rname})
     return {
-        "version": kv["version"], "tag": tag, "commit": commit, "engine": kv["engine"], "requires": requires,
+        "version": kv["version"], "tag": tag, "commit": commit, "engine": kv["engine"], "requires": parse_requires(kv.get("requires", "").split()),
         "title": kv.get("title", entry["name"]), "summary": kv.get("summary", ""),
         "tags": kv.get("tags", "").split(), "icon": kv.get("icon", ""), "license": guess_license(os.path.join(dst, licenses[0])),
         "docs": {lang: f"docs/{f}" for lang, f in (("en", "index.md"), ("ko", "index.ko.md"))
@@ -178,6 +185,8 @@ def build(entries, errors, previous):
             # index.json keeps title/summary/tags/license once per module. They're filled into the version being written.
             shared = {k: prev[k] for k in ("title", "summary", "tags", "icon", "license") if k in prev}
             old = {v["tag"]: shared | v for v in prev.get("versions", [])}
+            for v in old.values(): # an index written before 2026-12-26 lists the minimum versions as names of their own
+                v["requires"] = parse_requires([w for r in v["requires"] for w in (r["name"], r.get("version")) if w])
             versions = []
             for tag, commit in tags.items():
                 if not (tag.startswith("v") and SEMVER_RE.match(tag[1:])):
