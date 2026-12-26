@@ -28,6 +28,9 @@ RESERVED = {"mealkit", "sim", "view", "game", "assets", "modules", "std", "core"
 REPO_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(\.git)?$")
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 ENGINE_RE = re.compile(r"^\d+\.\d+$")
+# Limits that keep the site readable at a glance (tools/check_module.ps1 has the same ones)
+CATEGORIES = ("combat", "characters", "world", "interface", "match")
+SUMMARY_MAX, FEATURE_MAX, FEATURES_MIN, FEATURES_MAX = 80, 40, 3, 5
 
 
 class Errors:
@@ -121,7 +124,41 @@ def parse_requires(words):
     return requires
 
 
-def check_version(entry, tag, commit, work, errors):
+def parse_features(value):
+    """'Damage and healing | Respawn' -> ["Damage and healing", "Respawn"]"""
+    return [f.strip() for f in value.split("|") if f.strip()]
+
+
+def listing_problems(kv):
+    """What makes a listing hard to read: a long summary, too few/many/long features, an unknown category."""
+    problems, features = [], parse_features(kv.get("features", ""))
+    if len(kv.get("summary", "")) > SUMMARY_MAX:
+        problems.append(f"summary is {len(kv['summary'])} characters (at most {SUMMARY_MAX})")
+    if not FEATURES_MIN <= len(features) <= FEATURES_MAX:
+        problems.append(f"features has {len(features)} items ({FEATURES_MIN} to {FEATURES_MAX}, separated by ' | ')")
+    problems += [f"feature '{f}' is {len(f)} characters (at most {FEATURE_MAX})" for f in features if len(f) > FEATURE_MAX]
+    if kv.get("category") not in CATEGORIES:
+        problems.append(f"category '{kv.get('category', '')}' must be one of: {' '.join(CATEGORIES)}")
+    return problems
+
+
+def find_contents(dst):
+    """What the module comes with, seen from its files: ui (screens), demo (editor windows), system (usable in game.compose)."""
+    def any_file(folder, ext, text=""):
+        for dirpath, _, files in os.walk(os.path.join(dst, folder)):
+            for name in files:
+                if name.endswith(ext):
+                    if not text:
+                        return True
+                    with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as f:
+                        if text in f.read():
+                            return True
+        return False
+    found = (("ui", any_file("assets", ".ui")), ("demo", any_file("editor", ".cpp")), ("system", any_file("sim", ".cpp", "MEALKIT_SYSTEM")))
+    return [name for name, there in found if there]
+
+
+def check_version(entry, tag, commit, work, errors, strict=False):
     """Fetches one tag and looks at module.txt/LICENSE/docs/index.md. A version entry if valid, otherwise None."""
     where = f"{entry['where']} {tag}"
     dst = os.path.join(work, f"{entry['name']}-{tag}")
@@ -153,7 +190,18 @@ def check_version(entry, tag, commit, work, errors):
         return None
     if not re.match(r"^[a-z][a-z0-9_-]*$", kv.get("icon", "x")):
         errors.add(where, "icon must be one lowercase keyword (docs/MODULES.md \"module.txt\")"); return None
+    # Only a submission is refused for these: one long summary must not stop the daily rebuild of the whole list
+    for problem in listing_problems(kv):
+        if strict:
+            errors.add(where, "module.txt " + problem); ok = False
+        else:
+            print(f"warn {where}: module.txt {problem}")
+    if not ok:
+        return None
     return {
+        "category": kv.get("category", "") if kv.get("category") in CATEGORIES else "",
+        "features": parse_features(kv.get("features", ""))[:FEATURES_MAX], "contents": find_contents(dst),
+        "cover": next((p for p in ("docs/images/cover.png", "docs/images/demo.png") if os.path.isfile(os.path.join(dst, p))), ""),
         "version": kv["version"], "tag": tag, "commit": commit, "engine": kv["engine"], "requires": parse_requires(kv.get("requires", "").split()),
         "title": kv.get("title", entry["name"]), "summary": kv.get("summary", ""),
         "tags": kv.get("tags", "").split(), "icon": kv.get("icon", ""), "license": guess_license(os.path.join(dst, licenses[0])),
@@ -172,7 +220,7 @@ def guess_license(path):
     return "other"
 
 
-def build(entries, errors, previous):
+def build(entries, errors, previous, strict=False):
     work = tempfile.mkdtemp(prefix="mealkit-registry-")
     modules = []
     try:
@@ -183,10 +231,11 @@ def build(entries, errors, previous):
                 continue
             prev = previous.get(entry["name"], {})
             # index.json keeps title/summary/tags/license once per module. They're filled into the version being written.
-            shared = {k: prev[k] for k in ("title", "summary", "tags", "icon", "license") if k in prev}
+            shared = {k: prev[k] for k in ("title", "summary", "category", "features", "contents", "cover", "tags", "icon", "license") if k in prev}
             old = {v["tag"]: shared | v for v in prev.get("versions", [])}
             for v in old.values(): # an index written before 2026-12-26 lists the minimum versions as names of their own
                 v["requires"] = parse_requires([w for r in v["requires"] for w in (r["name"], r.get("version")) if w])
+            newest = max((t for t in tags if t.startswith("v") and SEMVER_RE.match(t[1:])), key=lambda t: version_key(t[1:]), default="")
             versions = []
             for tag, commit in tags.items():
                 if not (tag.startswith("v") and SEMVER_RE.match(tag[1:])):
@@ -196,7 +245,11 @@ def build(entries, errors, previous):
                     errors.add(f"{entry['where']} {tag}", f"tag moved from {old[tag]['commit'][:10]} to {commit[:10]}; publish a new version instead")
                     versions.append(old[tag])
                     continue
-                v = old.get(tag) if tag in old else check_version(entry, tag, commit, work, errors)
+                v = old.get(tag)
+                if v is None:
+                    v = check_version(entry, tag, commit, work, errors, strict)
+                elif tag == newest and "contents" not in v:  # listed before the index had these fields: read them once
+                    v = (check_version(entry, tag, commit, work, errors) or v) | {"checks": v.get("checks", {})}
                 if v:
                     versions.append(v)
             if not versions:
@@ -206,7 +259,9 @@ def build(entries, errors, previous):
             latest = versions[0]
             modules.append({
                 "name": entry["name"], "repo": entry["repo"], "author": entry["author"],
-                "title": latest["title"], "summary": latest["summary"], "tags": latest["tags"], "icon": latest.get("icon", ""),
+                "title": latest["title"], "summary": latest["summary"],
+                "category": latest.get("category", ""), "features": latest.get("features", []), "contents": latest.get("contents", []),
+                "cover": latest.get("cover", ""), "tags": latest["tags"], "icon": latest.get("icon", ""),
                 "license": latest["license"], "latest": latest["version"],
                 "versions": [{k: v[k] for k in ("version", "tag", "commit", "engine", "requires", "docs")} | {"checks": v.get("checks", {})}
                              for v in versions],
@@ -250,7 +305,7 @@ def main():
         if name not in {e["name"] for e in entries}:
             errors.add(f"entries/{name}.txt", "not found")
     if not errors.items:
-        modules = build(targets, errors, previous)
+        modules = build(targets, errors, previous, strict=args.check)
         if args.repos_json:  # modules registry.yml builds with the shared workflow: {name: {repo: owner/repo, tag}}
             repos = {m["name"]: {"repo": m["repo"].removeprefix("https://github.com/"), "tag": m["versions"][0]["tag"]}
                      for m in modules}

@@ -4,7 +4,12 @@ name mymodule
 version 0.1.0
 engine __ENGINE__
 title __TITLE__
+# At most 80 characters: what the module gives a game
 summary One line: what the module gives a game
+# combat, characters, world, interface or match
+category world
+# 3 to 5, at most 40 characters each
+features First thing it does | Second thing it does | Third thing it does
 tags gameplay
 icon gameplay
 requires

@@ -25,6 +25,17 @@ python tools/new_module.py <name> <folder> --author "<you>" --owner <github owne
 
 Write the code in `sim/` (deterministic, takes only the module's own state), `view/`, `app/` (screens and session code the game calls from its own `app/`, engine 0.9.8+), `editor/` (the module's own editor windows and its demo, engine 0.9.56+) and `assets/` (with `assets/strings/<lang>.txt` for the module's text), document it in `docs/index.md`, then push and tag `v0.1.0` (same as `version` in `module.txt`). The template's `.github/workflows/ci.yml` runs the shared CI on every push.
 
+The site shows these at a glance, so CI keeps them short:
+
+| In the module | Limit |
+|---|---|
+| `summary` in `module.txt` | At most 80 characters |
+| `features` in `module.txt` | 3 to 5, separated by ` \| `, at most 40 characters each |
+| `category` in `module.txt` | `combat`, `characters`, `world`, `interface` or `match` |
+| `docs/images/cover.png` | Optional 16:9 picture for the list. Without it the site uses `docs/images/demo.png` |
+
+The site sorts `docs/index.md` into tabs by its `##` headings: the opening text and "In the editor" go to Overview, "Designer surface" and "Reference" to Reference, "Version history" to Versions, and everything else to Guide.
+
 Check locally the same way CI does (with a compiler environment, for example a Visual Studio x64 prompt):
 
 ```

@@ -33,6 +33,15 @@ if ($info.Contains("icon")) {
     if ($info["icon"] -notmatch '^[a-z][a-z0-9_-]*$') { Fail "module.txt icon '$($info["icon"])' must be one lowercase keyword" }
     elseif ($iconKeywords -notcontains $info["icon"]) { Write-Host "warn module.txt icon '$($info["icon"])' is not a known keyword ($($iconKeywords -join ' '))" -ForegroundColor Yellow }
 }
+# Listing texts (same limits as tools/build_index.py): what the registry site shows at a glance. Missing ones only warn
+$categories = @("combat", "characters", "world", "interface", "match")
+if ("$($info["summary"])".Length -gt 80) { Fail "module.txt summary is $("$($info["summary"])".Length) characters (at most 80)" }
+$features = @("$($info["features"])" -split "\|" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+if (-not $features.Count) { Write-Host "warn module.txt has no features (3 to 5 short ones, separated by ' | ')" -ForegroundColor Yellow }
+elseif ($features.Count -lt 3 -or $features.Count -gt 5) { Fail "module.txt features has $($features.Count) items (3 to 5, separated by ' | ')" }
+foreach ($f in $features) { if ($f.Length -gt 40) { Fail "module.txt feature '$f' is $($f.Length) characters (at most 40)" } }
+if (-not $info["category"]) { Write-Host "warn module.txt has no category ($($categories -join ' '))" -ForegroundColor Yellow }
+elseif ($categories -notcontains $info["category"]) { Fail "module.txt category '$($info["category"])' must be one of: $($categories -join ' ')" }
 if (-not (Get-ChildItem $Module -Filter "LICENSE*" -File)) { Fail "LICENSE is missing" }
 if (-not (Test-Path (Join-Path $Module "docs/index.md"))) { Fail "docs/index.md is missing" }
 # Unit tests are built headless (engine core only), so they are required only for modules with sim/: a view/app-only module

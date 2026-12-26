@@ -16,6 +16,9 @@ const TEXT = {
     noDocs: "No docs.", docsFailed: "Could not load the docs. ", openGitHub: "Open on GitHub", listFailed: "Could not load index.json.", docsLanguage: "",
     add: "Add to your project", copy: "Copy", copied: "Copied", addOther: "Or use File > Modules… in the editor, or the Modules tab in MealKit Manager.",
     version: "This version", requires: "Requires ", source: "Source", versions: "Versions", author: "Author",
+    groups: { combat: "Combat and stats", characters: "Characters", world: "World", interface: "Interface", match: "Match", "": "Other" },
+    contents: { ui: "Ready-made UI", demo: "Editor demo", system: "Works in game.compose" }, alone: "No other modules needed", onPage: "On this page", tags: "Tags",
+    sections: "Module docs", overview: "Overview", guide: "Guide", reference: "Reference",
   },
   ko: {
     menu: "메뉴", language: "언어", download: "다운로드", docs: "문서", modules: "모듈", registry: "GitHub의 레지스트리",
@@ -27,6 +30,9 @@ const TEXT = {
     noDocs: "문서가 없습니다.", docsFailed: "문서를 불러오지 못했습니다. ", openGitHub: "GitHub에서 열기", listFailed: "index.json을 불러오지 못했습니다.", docsLanguage: "이 모듈의 문서는 영어로만 있습니다.",
     add: "프로젝트에 추가", copy: "복사", copied: "복사됨", addOther: "에디터의 파일 > 모듈…이나 MealKit Manager의 모듈 탭에서도 추가할 수 있습니다.",
     version: "이 버전", requires: "필요한 모듈: ", source: "소스", versions: "버전", author: "만든 이",
+    groups: { combat: "전투와 능력치", characters: "캐릭터", world: "월드", interface: "인터페이스", match: "매치", "": "기타" },
+    contents: { ui: "UI 포함", demo: "에디터 데모", system: "game.compose에서 사용 가능" }, alone: "다른 모듈 필요 없음", onPage: "이 페이지에서", tags: "태그",
+    sections: "모듈 문서", overview: "개요", guide: "가이드", reference: "레퍼런스",
   },
 };
 
@@ -81,6 +87,25 @@ function badge(m) {
 function rawUrl(m, commit, path) { return m.repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + `/${commit}/${path}`; }
 function blobUrl(m, commit, path) { return `${m.repo}/blob/${commit}/${path}`; }
 
+// The list picture: the module's cover.png, else the corner of its demo.png where the demo draws, else its icon
+function cover(m) {
+  const box = el("div", { class: "cover" }), icon = badge(m);
+  if (!m.cover) { box.append(icon); return box; }
+  const img = el("img", { src: rawUrl(m, m.versions[0].commit, m.cover), alt: "", loading: "lazy", class: m.cover.endsWith("/demo.png") ? "demo" : null });
+  img.addEventListener("error", () => img.replaceWith(icon));
+  box.append(img);
+  return box;
+}
+
+// What a reader asks first: does it need other modules, what comes with it
+function facts(m, v) {
+  const others = v.requires.map(r => index.modules.find(x => x.name === r.name)).filter(Boolean);
+  const list = others.length ? [[t.requires, others.map((x, i) => [i ? ", " : "", el("a", { href: `#/${x.name}` }, x.title)])]] : [t.alone];
+  // The index knows these for the newest version only
+  if (v === m.versions[0]) for (const c of m.contents || []) if (t.contents[c]) list.push(t.contents[c]);
+  return el("ul", { class: "facts" }, list.map(f => el("li", {}, f)));
+}
+
 function route() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
   const [path, query] = h.split("?");
@@ -89,7 +114,7 @@ function route() {
   const [name, version] = path.split("@");
   const m = index.modules.find(x => x.name === name);
   if (!m) return show("", el("p", {}, t.unknown(name), el("a", { href: "#/" }, t.all)));
-  renderModule(m, version);
+  renderModule(m, version, params.get("tab"));
 }
 
 function show(title, ...nodes) { document.title = (title ? title + " · " : "") + `MealKit ${t.modules}`; app.replaceChildren(...nodes); window.scrollTo(0, 0); }
@@ -99,7 +124,7 @@ function renderList(params) {
   const allTags = [...new Set(index.modules.flatMap(m => m.tags))].sort();
   const allEngines = [...new Set(index.modules.flatMap(engines))].sort(cmpEngine).reverse();
   const count = el("p", { class: "count", role: "status" });
-  const list = el("div", { class: "list" });
+  const list = el("div", { class: "groups" });
 
   // Only the results are redrawn, so the search box keeps its caret and an unfinished Korean syllable
   const update = change => {
@@ -112,19 +137,22 @@ function renderList(params) {
     tags.value = state.tag;
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     const hits = index.modules.filter(m => {
-      const text = [m.name, m.title, m.summary, m.author, ...m.tags].join(" ").toLowerCase();
+      const text = [m.name, m.title, m.summary, ...(m.features || []), m.author, ...m.tags].join(" ").toLowerCase();
       return words.every(w => text.includes(w)) && (!state.tag || m.tags.includes(state.tag)) && (!state.engine || engines(m).includes(state.engine));
     });
     count.textContent = hits.length ? t.count(hits.length, index.modules.length) : t.none;
-    list.replaceChildren(...hits.map(m =>
-      el("article", { class: "card" }, badge(m),
-        el("div", {},
-          el("h2", {}, el("a", { href: `#/${m.name}` }, m.title), " ", el("span", { class: "name" }, m.name)),
-          el("p", {}, m.summary),
-          el("div", { class: "meta" },
-            el("span", {}, `v${m.latest}`), el("span", {}, t.onEngine(engines(m).join(", "))), el("span", {}, m.author),
-            m.tags.map(tag => el("button", { class: "tag", type: "button", onclick: () => update({ tag }) }, tag)))))));
+    // By purpose. Modules without a category come last, and one group alone needs no heading
+    const groups = Object.keys(t.groups).map(id => [id, hits.filter(m => (t.groups[m.category] ? m.category : "") === id)]).filter(([, of]) => of.length);
+    list.replaceChildren(...groups.map(([id, of]) => el("section", {},
+      groups.length > 1 ? el("h2", {}, t.groups[id]) : null,
+      el("div", { class: "list" }, of.map(card)))));
   };
+  const card = m => el("article", { class: "card" }, cover(m),
+    el("div", { class: "text" },
+      el("h3", {}, el("a", { href: `#/${m.name}` }, m.title)),
+      el("p", {}, m.summary),
+      el("div", { class: "meta" }, m.tags.filter(tag => tag !== "gameplay" && tag !== m.category).slice(0, 2).map(tag =>
+        el("button", { class: "tag", type: "button", onclick: () => update({ tag }) }, tag)))));
 
   const tags = el("select", { "aria-label": t.tag, onchange: e => update({ tag: e.target.value }) },
     el("option", { value: "" }, t.allTags), allTags.map(tag => el("option", { value: tag }, tag)));
@@ -162,33 +190,98 @@ function checksLine(v) {
     el("span", { class: r === "pass" || r === "ok" ? "ok" : "bad" }, `${k}: ${r}`)));
 }
 
-function renderModule(m, version) {
+// The docs are one long page; its "## " headings decide the tab. A heading not listed here goes to the guide.
+const TABS = ["overview", "guide", "reference", "versions"];
+const HEADINGS = { "in the editor": "overview", "designer surface": "reference", "reference": "reference", "version history": "versions" };
+
+// Moves the rendered docs into the tab panels: the first picture on top, then the opening text. The opening list (state types, headers) is reference.
+function splitDoc(root, panels) {
+  let tab = "overview", intro = true;
+  const picture = root.querySelector("img");
+  for (const node of [...root.childNodes]) {
+    if (node.nodeName === "H2") { intro = false; tab = HEADINGS[node.textContent.trim().toLowerCase()] || "guide"; }
+    else if (intro && node.nodeName === "UL") tab = "reference";
+    panels[tab].append(node);
+  }
+  if (!picture) return;
+  const from = picture.parentElement;
+  panels.overview.prepend(el("p", { class: "shot" }, picture));
+  if (from.nodeName === "P" && !from.childNodes.length) from.remove();
+}
+
+// "On this page" for a long guide. Buttons, not links: hashes are used as site addresses
+function addContents(panel) {
+  const heads = [...panel.querySelectorAll("h2, h3")];
+  if (heads.length < 3) return;
+  panel.prepend(el("nav", { class: "contents", "aria-label": t.onPage }, heads.map(h =>
+    el("button", { type: "button", class: h.nodeName === "H3" ? "sub" : null, onclick: () => { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView(); } }, h.textContent))));
+}
+
+function renderModule(m, version, startTab) {
   const v = version ? m.versions.find(x => x.version === version) : m.versions[0];
   if (!v) return show(m.title, el("p", {}, t.noVersion(m.name, version), el("a", { href: `#/${m.name}` }, t.latest)));
   const docLang = v.docs?.[lang] ? lang : Object.keys(v.docs || {})[0];
   const add = `tools\\module.ps1 add ${m.name}` + (v === m.versions[0] ? "" : `@${v.version}`);
-  const doc = el("article", { class: "doc" }, el("p", { class: "muted" }, t.loading));
+  const features = v === m.versions[0] && m.features?.length ? el("ul", { class: "features" }, m.features.map(f => el("li", {}, f))) : null;
+  const panels = {}, buttons = {};
+  for (const id of TABS) {
+    panels[id] = el("div", { class: "doc", role: "tabpanel", id: `panel-${id}`, "aria-labelledby": `tab-${id}`, tabindex: "0" });
+    buttons[id] = el("button", { type: "button", role: "tab", id: `tab-${id}`, "aria-controls": `panel-${id}`, onclick: () => select(id, true) }, t[id]);
+  }
+  const versionList = el("ul", { class: "versions" }, m.versions.map(x =>
+    el("li", {}, x === v ? el("strong", {}, x.version) : el("a", { href: `#/${m.name}@${x.version}?tab=versions` }, x.version), el("span", { class: "muted" }, ` ${t.onEngine(x.engine)}`))));
+  panels.overview.append(el("p", { class: "muted" }, t.loading));
+  panels.versions.append(versionList);
+  const tabs = el("div", { class: "tabs", role: "tablist", "aria-label": t.sections }, TABS.map(id => buttons[id]));
+  tabs.addEventListener("keydown", e => {
+    const shown = TABS.filter(id => !buttons[id].hidden), at = shown.findIndex(id => buttons[id] === document.activeElement);
+    const to = { ArrowRight: (at + 1) % shown.length, ArrowLeft: (at - 1 + shown.length) % shown.length, Home: 0, End: shown.length - 1 }[e.key];
+    if (at < 0 || to === undefined) return;
+    e.preventDefault();
+    select(shown[to], true);
+    buttons[shown[to]].focus();
+  });
+  // The tab is kept in the address, so a tab can be linked to
+  function select(id, keep) {
+    for (const x of TABS) {
+      panels[x].hidden = x !== id;
+      buttons[x].setAttribute("aria-selected", String(x === id));
+      buttons[x].tabIndex = x === id ? 0 : -1;
+    }
+    if (keep) history.replaceState(null, "", `#/${m.name}${version ? "@" + version : ""}${id === "overview" ? "" : "?tab=" + id}`);
+  }
+  // Tabs with nothing in them are not shown
+  function showTabs() {
+    for (const id of TABS) buttons[id].hidden = id !== "overview" && !panels[id].childNodes.length;
+    const current = TABS.find(id => buttons[id].getAttribute("aria-selected") === "true");
+    if (!current || buttons[current].hidden) select("overview");
+  }
   async function loadDoc() {
     const path = v.docs[docLang];
-    if (!path) { doc.replaceChildren(el("p", { class: "muted" }, t.noDocs)); return; }
+    if (!path) { panels.overview.replaceChildren(el("p", { class: "muted" }, t.noDocs)); showTabs(); return; }
     try {
       const r = await fetch(rawUrl(m, v.commit, path));
       if (!r.ok) throw new Error(r.status);
+      const doc = el("div");
       doc.innerHTML = DOMPurify.sanitize(marked.parse(await r.text()));
       if (doc.firstElementChild?.tagName === "H1") doc.firstElementChild.remove();  // the page already has the title
       fixLinks(doc, m, v.commit, path);
+      panels.overview.replaceChildren();
+      splitDoc(doc, panels);
+      if (features) panels.overview.prepend(features);
+      addContents(panels.guide);
     } catch (e) {
-      doc.replaceChildren(el("p", { class: "bad" }, t.docsFailed), el("a", { href: blobUrl(m, v.commit, path) }, t.openGitHub));
+      panels.overview.replaceChildren(el("p", { class: "bad" }, t.docsFailed), el("a", { href: blobUrl(m, v.commit, path) }, t.openGitHub));
     }
+    showTabs();
   }
 
   show(m.title, el("a", { class: "back", href: "#/" }, "← " + t.all),
     el("div", { class: "page" },
       el("div", {},
         el("div", { class: "head" }, badge(m),
-          el("div", {}, el("h1", {}, m.title, " ", el("span", { class: "name" }, m.name)), el("p", {}, m.summary),
-            el("div", { class: "meta" }, m.tags.map(tag => el("a", { class: "tag", href: `#/?tag=${encodeURIComponent(tag)}` }, tag))))),
-        docLang && docLang !== lang && t.docsLanguage ? el("p", { class: "note" }, t.docsLanguage) : null, doc),
+          el("div", {}, el("h1", {}, m.title, " ", el("span", { class: "name" }, m.name)), el("p", {}, m.summary), facts(m, v))),
+        docLang && docLang !== lang && t.docsLanguage ? el("p", { class: "note" }, t.docsLanguage) : null, tabs, TABS.map(id => panels[id])),
       el("aside", {},
         el("h2", {}, t.add),
         el("div", { class: "cmd" }, el("code", {}, add),
@@ -199,12 +292,12 @@ function renderModule(m, version) {
         needs(v),
         checksLine(v),
         el("div", { class: "meta" }, el("a", { href: `${m.repo}/tree/${v.tag}` }, t.source), el("span", {}, `commit ${v.commit.slice(0, 10)}`)),
-        el("h2", {}, t.versions),
-        el("ul", { class: "versions" }, m.versions.map(x =>
-          el("li", {}, x === v ? el("strong", {}, x.version) : el("a", { href: `#/${m.name}@${x.version}` }, x.version), el("span", { class: "muted" }, ` ${t.onEngine(x.engine)}`)))),
+        el("h2", {}, t.tags),
+        el("div", { class: "meta" }, m.tags.map(tag => el("a", { class: "tag", href: `#/?tag=${encodeURIComponent(tag)}` }, tag))),
         el("h2", {}, t.author),
         el("div", {}, m.author),
         el("a", { href: m.repo }, m.repo.replace("https://github.com/", "")))));
+  select(TABS.includes(startTab) ? startTab : "overview");
   loadDoc();
 }
 
