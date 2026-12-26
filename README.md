@@ -9,7 +9,7 @@ Each module lives in its own repository. This repository holds only:
 | Path | What |
 |---|---|
 | `entries/<name>.txt` | One file per module: name, repository, author. Added by pull request |
-| `index.json` | The full list, rebuilt by CI from each module's `v*` tags and `module.txt`. The engine tools, MealKit Manager and the editor read it |
+| `index.json` | The full list, rebuilt by CI from each module's `v*` tags and `module.txt`. The engine tools, MkManager and the editor read it |
 | `template/` | Starting files for a new module (`tools/new_module.py`) |
 | `media/` | Clips and covers the registry made for modules without their own |
 | `.github/workflows/module.yml` | The shared module CI: compiles a module's code against the engine, runs its tests and SimCheck |
