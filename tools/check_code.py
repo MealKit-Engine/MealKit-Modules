@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_index import parse_requires, read_kv  # noqa: E402
 
 FOLDERS = ("sim", "view", "app", "editor")
-EDITOR_HEADER = "modules/editor/include/mealkit/editor/ModuleDemo.h"
+EDITOR_HEADER = "editor/include/mealkit/editor/ModuleDemo.h"
 
 
 def read_module(folder):
