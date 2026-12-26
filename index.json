@@ -6,15 +6,54 @@
    "repo": "https://github.com/KingProtea99/module-ai",
    "author": "KingProtea99",
    "title": "Game AI",
-   "summary": "Utility scoring, enum state machine brain, sight and hearing perception, nav grid and navmesh route following, path patrol, debug drawing",
+   "summary": "Decisions, sight, hearing and pathfinding for AI characters",
+   "category": "characters",
+   "features": [
+    "Decides by score (utility AI)",
+    "Sight and hearing with memory",
+    "Follows nav grids and navmeshes",
+    "Walks around other characters",
+    "Patrols along scene paths"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "hfsm"
+   ],
+   "text": {
+    "ko": {
+     "summary": "점수로 판단하고 보고 듣고 길을 찾는 AI 캐릭터",
+     "features": [
+      "점수로 행동 결정 (유틸리티 AI)",
+      "시야와 청각, 마지막 위치 기억",
+      "내비 그리드와 내비메시 길 찾기",
+      "다른 캐릭터를 피해 이동",
+      "씬 경로를 따라 순찰"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "ai"
    ],
    "icon": "ai",
    "license": "MIT",
-   "latest": "0.4.0",
+   "latest": "0.5.0",
    "versions": [
+    {
+     "version": "0.5.0",
+     "tag": "v0.5.0",
+     "commit": "de8b196005964161adfa08829ee57dfd62e330c2",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.4.0",
      "tag": "v0.4.0",
@@ -77,7 +116,29 @@
    "repo": "https://github.com/KingProtea99/module-camrig",
    "author": "KingProtea99",
    "title": "Camera rigs",
-   "summary": "Player camera controls: orbit and zoom over the engine's camera brain, and a 2D side-view follow camera",
+   "summary": "Orbit and zoom camera, and a 2D side-view follow camera",
+   "category": "characters",
+   "features": [
+    "Orbit around a character",
+    "Zoom",
+    "2D side-view follow"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "캐릭터 주위를 도는 카메라와 2D 횡스크롤 카메라",
+     "features": [
+      "캐릭터 주위 회전",
+      "확대와 축소",
+      "2D 옆모습 따라가기"
+     ]
+    }
+   },
    "tags": [
     "camera",
     "view",
@@ -85,8 +146,32 @@
    ],
    "icon": "camera",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.3.1",
    "versions": [
+    {
+     "version": "0.3.1",
+     "tag": "v0.3.1",
+     "commit": "592db59a47b0fba4a97bc851265fbf6d7b65f261",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "camera",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "render",
+       "version": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -166,7 +251,31 @@
    "repo": "https://github.com/KingProtea99/module-cooldown",
    "author": "KingProtea99",
    "title": "Cooldowns",
-   "summary": "Tick-based cooldowns for skills and actions, with a fill bar .ui component",
+   "summary": "Cooldowns for skills and actions, with a fill bar",
+   "category": "combat",
+   "features": [
+    "Counts in ticks",
+    "Fill bar for the HUD",
+    "Length set in the tuning"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "스킬과 행동의 재사용 대기시간, 채움 막대 포함",
+     "features": [
+      "틱 단위로 계산",
+      "HUD용 채움 막대",
+      "튜닝에서 길이 조절"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "timer",
@@ -174,8 +283,19 @@
    ],
    "icon": "timer",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.3.1",
    "versions": [
+    {
+     "version": "0.3.1",
+     "tag": "v0.3.1",
+     "commit": "0e9451555674f9657ef46142146b3c5f32b1b812",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -227,7 +347,30 @@
    "repo": "https://github.com/KingProtea99/module-dialogue",
    "author": "KingProtea99",
    "title": "Dialogue",
-   "summary": "Conversations from .dialogue scripts: choices, flags and events, typewriter reveal and a dialogue box .ui",
+   "summary": "Branching conversations written as text scripts, with a dialogue box",
+   "category": "interface",
+   "features": [
+    "Choices, flags and events",
+    "Typewriter text",
+    "Ready-made dialogue box"
+   ],
+   "contents": [
+    "ui",
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "텍스트 스크립트로 쓰는 분기 대화와 대화 상자",
+     "features": [
+      "선택지, 플래그, 이벤트",
+      "한 글자씩 나오는 텍스트",
+      "바로 쓰는 대화 상자"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "ui",
@@ -235,8 +378,19 @@
    ],
    "icon": "ui",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.3.1",
    "versions": [
+    {
+     "version": "0.3.1",
+     "tag": "v0.3.1",
+     "commit": "f4eb1c26cd57aaad02d1f28c90d5c669f75827a7",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -266,15 +420,56 @@
    "repo": "https://github.com/KingProtea99/module-effects",
    "author": "KingProtea99",
    "title": "Effects",
-   "summary": "Timed or permanent stat modifiers with stacking rules, periodic ticks and granted tags",
+   "summary": "Timed or permanent stat changes, such as poison, haste and stun",
+   "category": "combat",
+   "features": [
+    "Stacking rules",
+    "Damage or healing over time",
+    "Grants gameplay tags"
+   ],
+   "contents": [
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "독, 가속, 기절처럼 일정 시간 또는 계속 가는 능력치 변화",
+     "features": [
+      "중첩 규칙",
+      "시간에 따른 피해와 회복",
+      "게임플레이 태그 부여"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "combat"
    ],
    "icon": "combat",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.3.1",
    "versions": [
+    {
+     "version": "0.3.1",
+     "tag": "v0.3.1",
+     "commit": "bd06b00777f5cbf3636555b44e7afab9354de982",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "tags"
+      },
+      {
+       "name": "stats"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -354,7 +549,33 @@
    "repo": "https://github.com/KingProtea99/module-health",
    "author": "KingProtea99",
    "title": "Health",
-   "summary": "Hit points, damage, healing, invulnerability, death and respawn wait, hit queries, health bar .ui",
+   "summary": "Hit points, damage, healing, death and respawn",
+   "category": "combat",
+   "features": [
+    "Damage and healing",
+    "Protection after a hit or respawn",
+    "Sphere, capsule and ray hits",
+    "Health bar and damage numbers"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "체력, 피해, 회복, 사망과 부활",
+     "features": [
+      "피해와 회복",
+      "피격과 부활 뒤 보호 시간",
+      "구, 캡슐, 레이 판정",
+      "체력 막대와 피해 숫자"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "combat",
@@ -362,8 +583,19 @@
    ],
    "icon": "health",
    "license": "MIT",
-   "latest": "0.4.0",
+   "latest": "0.5.0",
    "versions": [
+    {
+     "version": "0.5.0",
+     "tag": "v0.5.0",
+     "commit": "89b5e5adb45f4689e2bb06cf55612c34604a9230",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.4.0",
      "tag": "v0.4.0",
@@ -411,11 +643,97 @@
    ]
   },
   {
+   "name": "hfsm",
+   "repo": "https://github.com/KingProtea99/module-hfsm",
+   "author": "KingProtea99",
+   "title": "Hierarchical State Machine",
+   "summary": "Nested character states, drawn and edited as a graph",
+   "category": "characters",
+   "features": [
+    "Up to 3 levels of states",
+    "Transitions shared by a parent state",
+    "Graph editor"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "ai"
+   ],
+   "text": {
+    "ko": {
+     "summary": "그래프로 그리고 고치는 중첩 캐릭터 상태",
+     "features": [
+      "최대 3단계 상태",
+      "부모 상태가 함께 쓰는 전이",
+      "그래프 에디터"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "ai"
+   ],
+   "icon": "ai",
+   "license": "MIT",
+   "latest": "0.3.1",
+   "versions": [
+    {
+     "version": "0.3.1",
+     "tag": "v0.3.1",
+     "commit": "ddde60a9b9ea20ee593de0efc999c8e0145f5e81",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "1f502a3a0d77913eb76c7dd92fc01d3211f60deb",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "inventory",
    "repo": "https://github.com/KingProtea99/module-inventory",
    "author": "KingProtea99",
    "title": "Inventory",
-   "summary": "Fixed-size item slots with stacking, moving and an item table, registered system, grid .ui",
+   "summary": "Item slots with stacking, moving and an item table",
+   "category": "characters",
+   "features": [
+    "Stack limits per item",
+    "Move, merge and swap slots",
+    "Ready-made grid UI"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "겹치기, 옮기기, 아이템 테이블을 갖춘 아이템 칸",
+     "features": [
+      "아이템별 최대 개수",
+      "칸 이동, 합치기, 바꾸기",
+      "바로 쓰는 격자 UI"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "items",
@@ -424,8 +742,19 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "db319b9a8e993943beb306bdbce3f843df376db7",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -455,16 +784,59 @@
    "repo": "https://github.com/KingProtea99/module-matchflow",
    "author": "KingProtea99",
    "title": "Match flow",
-   "summary": "Waiting, start countdown, rounds (best of N, score limit, time limit, elimination, teams, co-op) and results",
+   "summary": "Match phases: waiting, countdown, rounds and results",
+   "category": "match",
+   "features": [
+    "Best of N rounds",
+    "Score and time limits",
+    "Elimination, teams and co-op"
+   ],
+   "contents": [
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "대기, 카운트다운, 라운드, 결과로 이어지는 매치 진행",
+     "features": [
+      "여러 판 중 다승제",
+      "점수 제한과 시간 제한",
+      "탈락전, 팀전, 협동전"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "rules",
     "rounds"
    ],
-   "icon": "flag",
+   "icon": "game",
    "license": "MIT",
-   "latest": "0.3.0",
+   "latest": "0.3.1",
    "versions": [
+    {
+     "version": "0.3.1",
+     "tag": "v0.3.1",
+     "commit": "e7ac5ef178eb494a940edb8598ae5eeec1964ff0",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -532,7 +904,30 @@
    "repo": "https://github.com/KingProtea99/module-minimap",
    "author": "KingProtea99",
    "title": "Minimap",
-   "summary": "View-only minimap: world positions to marker places on a round or square map, rotating or north-up, edge markers, level picture",
+   "summary": "Round or square minimap with markers",
+   "category": "interface",
+   "features": [
+    "Rotating or north-up",
+    "Markers stick to the edge",
+    "Picture of the level behind it"
+   ],
+   "contents": [
+    "ui",
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "표시가 있는 원형 또는 사각형 미니맵",
+     "features": [
+      "회전 또는 북쪽 고정",
+      "범위 밖 표시는 가장자리에",
+      "배경에 레벨 그림"
+     ]
+    }
+   },
    "tags": [
     "ui",
     "map",
@@ -540,8 +935,19 @@
    ],
    "icon": "map",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "8f8e16dcaa962e3404dcbcba1608e6d83d67ae75",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -571,14 +977,50 @@
    "repo": "https://github.com/KingProtea99/module-objects",
    "author": "KingProtea99",
    "title": "Basic objects",
-   "summary": "Trigger volumes, path platforms, timers, rule rows with active effects and item spawn points, deterministic and physics-free",
+   "summary": "Trigger zones, moving platforms, timers and item spawns",
+   "category": "world",
+   "features": [
+    "Zones that apply effects",
+    "Platforms along a path",
+    "Items that come back",
+    "Rules set in table rows"
+   ],
+   "contents": [
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "트리거 영역, 움직이는 발판, 타이머, 아이템 생성",
+     "features": [
+      "효과를 주는 영역",
+      "경로를 따라 움직이는 발판",
+      "다시 나타나는 아이템",
+      "테이블로 정하는 규칙"
+     ]
+    }
+   },
    "tags": [
     "gameplay"
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.5.0",
+   "latest": "0.5.1",
    "versions": [
+    {
+     "version": "0.5.1",
+     "tag": "v0.5.1",
+     "commit": "beae47678db2c39f3d9ef505d105f57c405835dc",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.5.0",
      "tag": "v0.5.0",
@@ -641,15 +1083,48 @@
    "repo": "https://github.com/KingProtea99/module-procgen",
    "author": "KingProtea99",
    "title": "Procedural placement",
-   "summary": "Seed-based placement of points in an area with minimum spacing, weighted picks and shuffles",
+   "summary": "Places trees, rocks or items on a map from a seed",
+   "category": "world",
+   "features": [
+    "Same result from the same seed",
+    "Minimum spacing",
+    "Weighted picks and shuffles"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "시드 하나로 나무, 바위, 아이템을 맵에 배치",
+     "features": [
+      "같은 시드면 같은 결과",
+      "최소 간격 보장",
+      "가중치 뽑기와 섞기"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "map"
    ],
    "icon": "map",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "b4defdeced72c5f555a0c6b764500fb67761123a",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -680,6 +1155,16 @@
    "author": "KingProtea99",
    "title": "Screen flow",
    "summary": "Title, menu, join (LAN rooms, address, Steam), lobby with chat, loading, pause and results screens over the engine's match service",
+   "category": "",
+   "features": [],
+   "contents": [
+    "ui",
+    "demo"
+   ],
+   "cover": "docs/images/demo.png",
+   "clip": "",
+   "with": [],
+   "text": {},
    "tags": [
     "ui",
     "menu",
@@ -877,15 +1362,48 @@
    "repo": "https://github.com/KingProtea99/module-stats",
    "author": "KingProtea99",
    "title": "Stats",
-   "summary": "Fixed-point attributes with base values and modifiers recomputed in a fixed order",
+   "summary": "Attributes with base values and modifiers",
+   "category": "combat",
+   "features": [
+    "Add, percent, multiply or replace",
+    "Minimum and maximum limits",
+    "Same result in any order added"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "기본값과 보정치로 계산하는 능력치",
+     "features": [
+      "더하기, 퍼센트, 곱하기, 덮어쓰기",
+      "최솟값과 최댓값",
+      "더한 순서와 상관없이 같은 결과"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "combat"
    ],
    "icon": "combat",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "3ea4350bb2f9fd5f52eec27da70be9f07b7e5c39",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -915,15 +1433,48 @@
    "repo": "https://github.com/KingProtea99/module-tags",
    "author": "KingProtea99",
    "title": "Gameplay tags",
-   "summary": "Hierarchical tag ids interned at match start, counted grants and can-act checks",
+   "summary": "Hierarchical tags for character states, such as State.Stunned",
+   "category": "combat",
+   "features": [
+    "Ask about a whole branch of tags",
+    "Counts each source of a tag",
+    "Checks what a character may do"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "State.Stunned처럼 계층이 있는 캐릭터 상태 태그",
+     "features": [
+      "상위 태그로 한 번에 확인",
+      "태그를 준 출처 수 세기",
+      "할 수 있는 행동 확인"
+     ]
+    }
+   },
    "tags": [
     "gameplay",
     "combat"
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "6255123f01942deb27c8e868d14777b176c70c14",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
