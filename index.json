@@ -41,6 +41,8 @@
    ],
    "icon": "ai",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.5.0",
    "versions": [
     {
@@ -146,6 +148,8 @@
    ],
    "icon": "camera",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.3.1",
    "versions": [
     {
@@ -283,6 +287,8 @@
    ],
    "icon": "timer",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.3.1",
    "versions": [
     {
@@ -378,6 +384,8 @@
    ],
    "icon": "ui",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.3.1",
    "versions": [
     {
@@ -450,6 +458,8 @@
    ],
    "icon": "combat",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.3.1",
    "versions": [
     {
@@ -583,6 +593,8 @@
    ],
    "icon": "health",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.5.0",
    "versions": [
     {
@@ -678,6 +690,8 @@
    ],
    "icon": "ai",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.3.1",
    "versions": [
     {
@@ -742,6 +756,8 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.2.1",
    "versions": [
     {
@@ -815,6 +831,8 @@
    ],
    "icon": "game",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.3.1",
    "versions": [
     {
@@ -935,6 +953,8 @@
    ],
    "icon": "map",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.2.1",
    "versions": [
     {
@@ -1008,6 +1028,8 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.5.1",
    "versions": [
     {
@@ -1112,6 +1134,8 @@
    ],
    "icon": "map",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.2.1",
    "versions": [
     {
@@ -1173,6 +1197,8 @@
    ],
    "icon": "menu",
    "license": "MIT",
+   "complete": false,
+   "tested": {},
    "latest": "0.3.0",
    "versions": [
     {
@@ -1391,6 +1417,8 @@
    ],
    "icon": "combat",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.2.1",
    "versions": [
     {
@@ -1462,6 +1490,8 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
+   "complete": true,
+   "tested": {},
    "latest": "0.2.1",
    "versions": [
     {
