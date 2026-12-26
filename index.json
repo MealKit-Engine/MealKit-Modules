@@ -42,7 +42,11 @@
    "icon": "ai",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-ai/actions/runs/51944376102",
+    "date": "2026-12-26"
+   },
    "latest": "0.5.0",
    "versions": [
     {
@@ -149,7 +153,11 @@
    "icon": "camera",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-camrig/actions/runs/51944378820",
+    "date": "2026-12-26"
+   },
    "latest": "0.3.1",
    "versions": [
     {
@@ -288,7 +296,11 @@
    "icon": "timer",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-cooldown/actions/runs/51944382086",
+    "date": "2026-12-26"
+   },
    "latest": "0.3.1",
    "versions": [
     {
@@ -385,7 +397,11 @@
    "icon": "ui",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/51944385287",
+    "date": "2026-12-26"
+   },
    "latest": "0.3.1",
    "versions": [
     {
@@ -459,7 +475,11 @@
    "icon": "combat",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-effects/actions/runs/51944388154",
+    "date": "2026-12-26"
+   },
    "latest": "0.3.1",
    "versions": [
     {
@@ -594,7 +614,11 @@
    "icon": "health",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-health/actions/runs/51944391476",
+    "date": "2026-12-26"
+   },
    "latest": "0.5.0",
    "versions": [
     {
@@ -691,7 +715,11 @@
    "icon": "ai",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-hfsm/actions/runs/51944394564",
+    "date": "2026-12-26"
+   },
    "latest": "0.3.1",
    "versions": [
     {
@@ -757,7 +785,11 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-inventory/actions/runs/51944397860",
+    "date": "2026-12-26"
+   },
    "latest": "0.2.1",
    "versions": [
     {
@@ -832,7 +864,11 @@
    "icon": "game",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-matchflow/actions/runs/51944401000",
+    "date": "2026-12-26"
+   },
    "latest": "0.3.1",
    "versions": [
     {
@@ -954,7 +990,11 @@
    "icon": "map",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-minimap/actions/runs/51944404780",
+    "date": "2026-12-26"
+   },
    "latest": "0.2.1",
    "versions": [
     {
@@ -1029,7 +1069,11 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-objects/actions/runs/51944408041",
+    "date": "2026-12-26"
+   },
    "latest": "0.5.1",
    "versions": [
     {
@@ -1135,7 +1179,11 @@
    "icon": "map",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-procgen/actions/runs/51944411290",
+    "date": "2026-12-26"
+   },
    "latest": "0.2.1",
    "versions": [
     {
@@ -1418,7 +1466,11 @@
    "icon": "combat",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-stats/actions/runs/51944417557",
+    "date": "2026-12-26"
+   },
    "latest": "0.2.1",
    "versions": [
     {
@@ -1491,7 +1543,11 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.55",
+    "run": "https://github.com/KingProtea99/module-tags/actions/runs/51944420578",
+    "date": "2026-12-26"
+   },
    "latest": "0.2.1",
    "versions": [
     {
