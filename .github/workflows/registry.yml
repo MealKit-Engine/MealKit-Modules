@@ -10,7 +10,7 @@ on:
     paths: ["entries/**", "tools/**", ".github/workflows/**"]
   push:
     branches: [main]
-    paths: ["entries/**", "tools/build_index.py", "web/**"]
+    paths: ["entries/**", "tools/build_index.py", "tools/build_site.py", "web/**"]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
@@ -94,10 +94,7 @@ jobs:
         with:
           ref: main  # the index.json the index step just committed
       - name: Assemble
-        run: |
-          mkdir -p site
-          cp -r web/. site/
-          cp index.json site/
+        run: python3 tools/build_site.py site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

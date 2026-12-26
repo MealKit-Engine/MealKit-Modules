@@ -40,6 +40,11 @@ $features = @("$($info["features"])" -split "\|" | ForEach-Object { $_.Trim() } 
 if (-not $features.Count) { Write-Host "warn module.txt has no features (3 to 5 short ones, separated by ' | ')" -ForegroundColor Yellow }
 elseif ($features.Count -lt 3 -or $features.Count -gt 5) { Fail "module.txt features has $($features.Count) items (3 to 5, separated by ' | ')" }
 foreach ($f in $features) { if ($f.Length -gt 40) { Fail "module.txt feature '$f' is $($f.Length) characters (at most 40)" } }
+if ($info["summary.ko"]) {
+    if ($info["summary.ko"].Length -gt 80) { Fail "module.txt summary.ko is $($info["summary.ko"].Length) characters (at most 80)" }
+    $ko = @("$($info["features.ko"])" -split "\|" | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    if ($ko.Count -ne $features.Count -or @($ko | Where-Object { $_.Length -gt 40 }).Count) { Fail "module.txt features.ko must have as many items as features, at most 40 characters each" }
+}
 if (-not $info["category"]) { Write-Host "warn module.txt has no category ($($categories -join ' '))" -ForegroundColor Yellow }
 elseif ($categories -notcontains $info["category"]) { Fail "module.txt category '$($info["category"])' must be one of: $($categories -join ' ')" }
 if (-not (Get-ChildItem $Module -Filter "LICENSE*" -File)) { Fail "LICENSE is missing" }

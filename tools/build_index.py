@@ -129,6 +129,15 @@ def parse_features(value):
     return [f.strip() for f in value.split("|") if f.strip()]
 
 
+LANGUAGES = ("ko",)  # besides English: summary.ko and features.ko in module.txt
+
+
+def translations(kv):
+    """{"ko": {"summary": ..., "features": [...]}} of the languages that have a summary."""
+    return {lang: {"summary": kv[f"summary.{lang}"], "features": parse_features(kv.get(f"features.{lang}", ""))[:FEATURES_MAX]}
+            for lang in LANGUAGES if kv.get(f"summary.{lang}")}
+
+
 def listing_problems(kv):
     """What makes a listing hard to read: a long summary, too few/many/long features, an unknown category."""
     problems, features = [], parse_features(kv.get("features", ""))
@@ -137,6 +146,11 @@ def listing_problems(kv):
     if not FEATURES_MIN <= len(features) <= FEATURES_MAX:
         problems.append(f"features has {len(features)} items ({FEATURES_MIN} to {FEATURES_MAX}, separated by ' | ')")
     problems += [f"feature '{f}' is {len(f)} characters (at most {FEATURE_MAX})" for f in features if len(f) > FEATURE_MAX]
+    for lang, text in translations(kv).items():
+        if len(text["summary"]) > SUMMARY_MAX:
+            problems.append(f"summary.{lang} is {len(text['summary'])} characters (at most {SUMMARY_MAX})")
+        if len(text["features"]) != len(features) or any(len(f) > FEATURE_MAX for f in text["features"]):
+            problems.append(f"features.{lang} must have as many items as features, at most {FEATURE_MAX} characters each")
     if kv.get("category") not in CATEGORIES:
         problems.append(f"category '{kv.get('category', '')}' must be one of: {' '.join(CATEGORIES)}")
     return problems
@@ -201,7 +215,9 @@ def check_version(entry, tag, commit, work, errors, strict=False):
     return {
         "category": kv.get("category", "") if kv.get("category") in CATEGORIES else "",
         "features": parse_features(kv.get("features", ""))[:FEATURES_MAX], "contents": find_contents(dst),
-        "cover": next((p for p in ("docs/images/cover.png", "docs/images/demo.png") if os.path.isfile(os.path.join(dst, p))), ""),
+        "cover": next((p for p in ("media/cover.png", "docs/images/demo.png") if os.path.isfile(os.path.join(dst, p))), ""),
+        "clip": "media/demo.webp" if os.path.isfile(os.path.join(dst, "media", "demo.webp")) else "",
+        "with": [w for w in kv.get("with", "").split() if NAME_RE.match(w)], "text": translations(kv),
         "version": kv["version"], "tag": tag, "commit": commit, "engine": kv["engine"], "requires": parse_requires(kv.get("requires", "").split()),
         "title": kv.get("title", entry["name"]), "summary": kv.get("summary", ""),
         "tags": kv.get("tags", "").split(), "icon": kv.get("icon", ""), "license": guess_license(os.path.join(dst, licenses[0])),
@@ -231,7 +247,7 @@ def build(entries, errors, previous, strict=False):
                 continue
             prev = previous.get(entry["name"], {})
             # index.json keeps title/summary/tags/license once per module. They're filled into the version being written.
-            shared = {k: prev[k] for k in ("title", "summary", "category", "features", "contents", "cover", "tags", "icon", "license") if k in prev}
+            shared = {k: v for k, v in prev.items() if k not in ("name", "repo", "author", "latest", "versions")}
             old = {v["tag"]: shared | v for v in prev.get("versions", [])}
             for v in old.values(): # an index written before 2026-12-26 lists the minimum versions as names of their own
                 v["requires"] = parse_requires([w for r in v["requires"] for w in (r["name"], r.get("version")) if w])
@@ -261,7 +277,7 @@ def build(entries, errors, previous, strict=False):
                 "name": entry["name"], "repo": entry["repo"], "author": entry["author"],
                 "title": latest["title"], "summary": latest["summary"],
                 "category": latest.get("category", ""), "features": latest.get("features", []), "contents": latest.get("contents", []),
-                "cover": latest.get("cover", ""), "tags": latest["tags"], "icon": latest.get("icon", ""),
+                "cover": latest.get("cover", ""), "clip": latest.get("clip", ""), "with": latest.get("with", []), "text": latest.get("text", {}), "tags": latest["tags"], "icon": latest.get("icon", ""),
                 "license": latest["license"], "latest": latest["version"],
                 "versions": [{k: v[k] for k in ("version", "tag", "commit", "engine", "requires", "docs")} | {"checks": v.get("checks", {})}
                              for v in versions],

@@ -125,7 +125,11 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .contents .sub { color: var(--muted); }
 .contents + h2 { margin-top: 0; }
 .doc h2, .doc h3 { scroll-margin-top: 5rem; }
-.shot img { display: block; border: 1px solid var(--line); }
+.shot { margin: 0 0 1.5rem; }
+.shot canvas { display: block; width: 100%; border: 1px solid var(--line); border-radius: .5rem; }
+.shot button { display: block; margin: .5rem 0 0 auto; padding: .25rem .75rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--bg); color: var(--fg); font: inherit; font-size: .8125rem; }
+.shot button:hover { border-color: var(--muted); }
+.shot img { display: block; width: 100%; border: 1px solid var(--line); }
 .doc > :first-child { margin-top: 0; }
 .doc h2 { margin: 2.25rem 0 .75rem; font-size: 1.5rem; }
 .doc h3 { margin: 1.75rem 0 .5rem; font-size: 1.125rem; }
