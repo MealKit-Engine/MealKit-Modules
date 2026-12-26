@@ -4,12 +4,17 @@ name mymodule
 version 0.1.0
 engine __ENGINE__
 title __TITLE__
-# At most 80 characters: what the module gives a game
+# At most 80 characters: what a game gets, in the words someone would search for. Not how it is made.
+#   good: Hit points, damage, healing, death and respawn
+#   bad:  A deterministic, allocation-free fixed-point health system
 summary One line: what the module gives a game
 # combat, characters, world, interface or match
 category world
-# 3 to 5, at most 40 characters each
+# 3 to 5, at most 40 characters each: what the player or the designer sees. One thing each, no sentences.
+#   good: Protection after a hit or respawn
+#   bad:  Easy to use and flexible
 features First thing it does | Second thing it does | Third thing it does
+# Other words for it, not its name or category again
 tags gameplay
 icon gameplay
 requires

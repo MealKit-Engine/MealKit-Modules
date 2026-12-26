@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
@@ -156,6 +157,28 @@ def listing_problems(kv):
     return problems
 
 
+def listing_checklist(folder):
+    """What makes a module's page complete, as [(done, what to do)]. A reminder for its author, not a score: nothing here is required."""
+    with open(os.path.join(folder, "module.txt"), encoding="utf-8") as f:
+        kv = read_kv(f.read())[1]
+    there = lambda *path: os.path.isfile(os.path.join(folder, *path))
+    demo = "demo" in find_contents(folder)
+    docs = ""
+    if there("docs", "index.md"):
+        with open(os.path.join(folder, "docs", "index.md"), encoding="utf-8") as f:
+            docs = f.read()
+    history = re.search(r"^## Version history$(.*)", docs, re.M | re.S)
+    return [
+        (not listing_problems(kv), "module.txt: a summary, 3 to 5 features and a category" + "".join("; " + p for p in listing_problems(kv))),
+        (demo, "a demo window in editor/ (the registry records the clip and the cover from it)"),
+        (demo or there("media", "cover.png"), "a cover: media/cover.png, or a demo to make it from"),
+        (bool(history and re.search(rf"^- {re.escape(kv.get('version', ''))}\b", history.group(1), re.M)),
+         f"docs/index.md: a line for {kv.get('version', 'this version')} under \"## Version history\""),
+        ("One paragraph: what this module gives a game" not in docs and "First thing it does" not in kv.get("features", ""),
+         "your own opening, summary and features in place of the template's"),
+    ]
+
+
 def find_contents(dst):
     """What the module comes with, seen from its files: ui (screens), demo (editor windows), system (usable in game.compose)."""
     def any_file(folder, ext, text=""):
@@ -212,18 +235,61 @@ def check_version(entry, tag, commit, work, errors, strict=False):
             print(f"warn {where}: module.txt {problem}")
     if not ok:
         return None
+    return describe(dst, kv) | {"tag": tag, "commit": commit}
+
+
+def describe(dst, kv):
+    """What the index says about the module in a folder (also used by tools/preview_module.py)."""
+    licenses = [n for n in os.listdir(dst) if n.upper().startswith("LICENSE")]
     return {
         "category": kv.get("category", "") if kv.get("category") in CATEGORIES else "",
         "features": parse_features(kv.get("features", ""))[:FEATURES_MAX], "contents": find_contents(dst),
         "cover": next((p for p in ("media/cover.png", "docs/images/demo.png") if os.path.isfile(os.path.join(dst, p))), ""),
         "clip": "media/demo.webp" if os.path.isfile(os.path.join(dst, "media", "demo.webp")) else "",
         "with": [w for w in kv.get("with", "").split() if NAME_RE.match(w)], "text": translations(kv),
-        "version": kv["version"], "tag": tag, "commit": commit, "engine": kv["engine"], "requires": parse_requires(kv.get("requires", "").split()),
-        "title": kv.get("title", entry["name"]), "summary": kv.get("summary", ""),
-        "tags": kv.get("tags", "").split(), "icon": kv.get("icon", ""), "license": guess_license(os.path.join(dst, licenses[0])),
+        "complete": all(done for done, _ in listing_checklist(dst)),
+        "version": kv["version"], "engine": kv["engine"], "requires": parse_requires(kv.get("requires", "").split()),
+        "title": kv.get("title", kv["name"]), "summary": kv.get("summary", ""),
+        "tags": kv.get("tags", "").split(), "icon": kv.get("icon", ""), "license": guess_license(os.path.join(dst, licenses[0])) if licenses else "",
         "docs": {lang: f"docs/{f}" for lang, f in (("en", "index.md"), ("ko", "index.ko.md"))
                  if os.path.isfile(os.path.join(dst, "docs", f))},
     }
+
+
+WORKFLOW = "MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@"
+
+
+def github(path):
+    """A GitHub API answer, or None. GITHUB_TOKEN raises the limit of 60 requests an hour."""
+    request = urllib.request.Request("https://api.github.com/" + path, headers={"Accept": "application/vnd.github+json", "User-Agent": "mealkit-registry"})
+    if os.environ.get("GITHUB_TOKEN"):
+        request.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
+    try:
+        with urllib.request.urlopen(request, timeout=30) as r:
+            return json.load(r)
+    except (OSError, ValueError):
+        return None
+
+
+def find_tested(repo, commit):
+    """The newest engine release this commit passed the shared workflow with: {engine, run, date}. {} when none, None when GitHub didn't answer.
+    The workflow's job names end in "(engine v0.9.55)"."""
+    repo = repo.removeprefix("https://github.com/")
+    runs = github(f"repos/{repo}/actions/runs?head_sha={commit}&status=success&per_page=30")
+    if runs is None:
+        return None
+    best = {}
+    for run in runs.get("workflow_runs", []):
+        if not any(w.get("path", "").startswith(WORKFLOW) for w in run.get("referenced_workflows") or []):
+            continue
+        jobs = github(f"repos/{repo}/actions/runs/{run['id']}/jobs?per_page=50")
+        if jobs is None:
+            return None
+        for job in jobs.get("jobs", []):
+            engine = re.search(r"\(engine v(\d+\.\d+\.\d+)\)$", job["name"])
+            if engine and job["conclusion"] == "success" and (not best or version_key(engine.group(1)) > version_key(best["engine"])):
+                best = {"engine": engine.group(1), "run": run["html_url"], "date": run["created_at"][:10]}
+    return best
 
 
 def guess_license(path):
@@ -247,7 +313,7 @@ def build(entries, errors, previous, strict=False):
                 continue
             prev = previous.get(entry["name"], {})
             # index.json keeps title/summary/tags/license once per module. They're filled into the version being written.
-            shared = {k: v for k, v in prev.items() if k not in ("name", "repo", "author", "latest", "versions")}
+            shared = {k: v for k, v in prev.items() if k not in ("name", "repo", "author", "latest", "versions", "tested")}
             old = {v["tag"]: shared | v for v in prev.get("versions", [])}
             for v in old.values(): # an index written before 2026-12-26 lists the minimum versions as names of their own
                 v["requires"] = parse_requires([w for r in v["requires"] for w in (r["name"], r.get("version")) if w])
@@ -264,7 +330,7 @@ def build(entries, errors, previous, strict=False):
                 v = old.get(tag)
                 if v is None:
                     v = check_version(entry, tag, commit, work, errors, strict)
-                elif tag == newest and "contents" not in v:  # listed before the index had these fields: read them once
+                elif tag == newest and "complete" not in v:  # listed before the index had these fields: read them once
                     v = (check_version(entry, tag, commit, work, errors) or v) | {"checks": v.get("checks", {})}
                 if v:
                     versions.append(v)
@@ -273,12 +339,16 @@ def build(entries, errors, previous, strict=False):
                 continue
             versions.sort(key=lambda v: version_key(v["version"]), reverse=True)
             latest = versions[0]
+            tested = prev.get("tested", {}) if prev.get("latest") == latest["version"] else {}
+            if not strict and entry["owner"]:
+                found = find_tested(entry["repo"], latest["commit"])
+                tested = tested if found is None else found
             modules.append({
                 "name": entry["name"], "repo": entry["repo"], "author": entry["author"],
                 "title": latest["title"], "summary": latest["summary"],
                 "category": latest.get("category", ""), "features": latest.get("features", []), "contents": latest.get("contents", []),
                 "cover": latest.get("cover", ""), "clip": latest.get("clip", ""), "with": latest.get("with", []), "text": latest.get("text", {}), "tags": latest["tags"], "icon": latest.get("icon", ""),
-                "license": latest["license"], "latest": latest["version"],
+                "license": latest["license"], "complete": latest.get("complete", False), "tested": tested, "latest": latest["version"],
                 "versions": [{k: v[k] for k in ("version", "tag", "commit", "engine", "requires", "docs")} | {"checks": v.get("checks", {})}
                              for v in versions],
             })

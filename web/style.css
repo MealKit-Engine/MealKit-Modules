@@ -109,6 +109,9 @@ code { padding: .125rem .375rem; }
 pre { padding: .875rem 1rem; overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
 pre code { padding: 0; background: none; font-size: inherit; }
 .note { margin: 0 0 1.5rem; font-size: .875rem; color: var(--muted); }
+.todo { margin: 0 0 1.5rem; padding: .75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: .5rem; font-size: .875rem; }
+.todo ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+.todo ul:empty { display: none; }
 .tabs { display: flex; gap: .25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); overflow-x: auto; }
 .tabs button { flex: none; margin: 0; padding: .625rem .875rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-weight: 600; }
 .tabs button:hover { color: var(--fg); }

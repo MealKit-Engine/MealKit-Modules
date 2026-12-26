@@ -11,9 +11,10 @@ Each module lives in its own repository. This repository holds only:
 | `entries/<name>.txt` | One file per module: name, repository, author. Added by pull request |
 | `index.json` | The full list, rebuilt by CI from each module's `v*` tags and `module.txt`. The engine tools, MealKit Manager and the editor read it |
 | `template/` | Starting files for a new module (`tools/new_module.py`) |
-| `.github/workflows/module.yml` | The shared module CI: builds a module's tests against the engine and runs SimCheck |
+| `media/` | Clips and covers the registry made for modules without their own |
+| `.github/workflows/module.yml` | The shared module CI: compiles a module's code against the engine, runs its tests and SimCheck |
 | `web/` | The registry site (search, tag and engine filters, each module's `docs/index.md`). CI publishes it with `index.json` to GitHub Pages: [mealkit-engine.github.io/MealKit-Modules](https://mealkit-engine.github.io/MealKit-Modules/) |
-| `tools/` | `build_index.py` (check entries, build `index.json`), `build_site.py` (the site with a page for each module), `record_clip.py` (a module's demo as a clip), `check_module.ps1` (what the shared CI runs), `new_module.py` |
+| `tools/` | `build_index.py` (check entries, build `index.json`), `build_site.py` (the site with a page for each module), `make_clips.py` and `record_clip.py` (demos as clips), `check_module.ps1` and `check_code.py` (what the shared CI runs), `new_module.py`, `preview_module.py` |
 
 ## Make a module
 
@@ -34,10 +35,25 @@ The site shows these at a glance, so CI keeps them short:
 | `category` in `module.txt` | `combat`, `characters`, `world`, `interface` or `match` |
 | `summary.ko`, `features.ko` in `module.txt` | Optional Korean text with the same limits |
 | `with` in `module.txt` | Optional: modules that go well with this one, shown as links |
-| `media/cover.png` | Optional 16:9 picture for the list. Without it the site uses `docs/images/demo.png` |
-| `media/demo.webp` | Optional clip of the demo for the module's page, recorded with `tools/record_clip.py` from the mouse steps in `media/demo.clip` |
+| `media/demo.webp`, `media/cover.png` | Optional. The registry records a clip and a 16:9 cover from the module's demo when it has none |
 
-`media/` is only for the site: it isn't copied into games.
+Only the code, `LICENSE`, `docs/index.md` and the three texts are your work; add a demo in `editor/` and the pictures follow. To choose what the clip shows, write its mouse steps in `media/demo.clip` and run `tools/record_clip.py` (Linux). `media/` is only for the site: it isn't copied into games.
+
+Say what a game gets, in the words someone would search for, not how it is made:
+
+| | Good | Bad |
+|---|---|---|
+| `summary` | Hit points, damage, healing, death and respawn | A deterministic, allocation-free fixed-point health system |
+| `features` | Protection after a hit or respawn | Easy to use and flexible |
+| Opening of `docs/index.md` | Places trees, rocks or items on a map from one number, the seed. | Seed-based placement for lockstep games: peers exchange one seed. |
+
+See the page before you publish it, with a list of what it still lacks:
+
+```
+python tools/preview_module.py <module folder>
+```
+
+A page that lacks nothing comes first in its category. Nothing on the list is required to publish.
 
 The site sorts `docs/index.md` into tabs by its `##` headings: the opening text and "In the editor" go to Overview, "Designer surface" and "Reference" to Reference, "Version history" to Versions, and everything else to Guide.
 
@@ -45,7 +61,10 @@ Check locally the same way CI does (with a compiler environment, for example a V
 
 ```
 powershell -File tools/check_module.ps1 -Module <module folder> -Engine <MealKit folder>
+python tools/check_code.py --engine <MealKit folder> <module folder>
 ```
+
+The first builds and runs `tests/`; the second compiles `view/`, `app/` and `editor/` too, which no headless build has (Linux with clang). CI runs both with the newest engine release of the module's `engine`, and the module's page then says "Tested with engine 0.9.55". After a new engine release, start the module's workflow by hand on its newest tag to test it again.
 
 ## Register a module
 

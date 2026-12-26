@@ -24,8 +24,39 @@ permissions:
   contents: read
 
 jobs:
+  engine:
+    name: Pick engine version
+    runs-on: ubuntu-24.04
+    outputs:
+      ref: ${{ steps.engine.outputs.ref }}
+    steps:
+      - name: Module
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.module-repo || github.repository }}
+          ref: ${{ inputs.module-ref || github.ref }}
+          path: module
+      - name: Pick engine version
+        id: engine
+        shell: pwsh
+        run: |
+          $ref = "${{ inputs.engine-ref }}"
+          if (-not $ref) {
+              $line = Get-Content module/module.txt | Where-Object { $_ -match '^\s*engine\s+(\d+\.\d+)\s*$' } | Select-Object -First 1
+              $minor = if ($line -match '(\d+\.\d+)') { $Matches[1] } else { "" }
+              $tags = git ls-remote --tags https://github.com/MealKit-Engine/MealKit.git |
+                  ForEach-Object { ($_ -split "`t")[1] -replace '^refs/tags/', '' } |
+                  Where-Object { $_ -match "^v$([regex]::Escape($minor))\.\d+$" } |
+                  Sort-Object { [int]($_ -split '\.')[-1] }
+              $ref = if ($tags) { @($tags)[-1] } else { "main" }
+          }
+          Write-Host "engine $ref"
+          "ref=$ref" >> $env:GITHUB_OUTPUT
+
+  # The registry reads "(engine v0.9.55)" at the end of a job's name for "Tested with engine" on the module's page (tools/build_index.py)
   check:
-    name: ${{ matrix.os }}
+    name: ${{ matrix.os }} (engine ${{ needs.engine.outputs.ref }})
+    needs: engine
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -44,27 +75,11 @@ jobs:
           repository: MealKit-Engine/MealKit-Modules
           ref: ${{ github.repository == 'MealKit-Engine/MealKit-Modules' && github.sha || 'v2' }}
           path: registry
-      - name: Pick engine version
-        id: engine
-        shell: pwsh
-        run: |
-          $ref = "${{ inputs.engine-ref }}"
-          if (-not $ref) {
-              $line = Get-Content module/module.txt | Where-Object { $_ -match '^\s*engine\s+(\d+\.\d+)\s*$' } | Select-Object -First 1
-              $minor = if ($line -match '(\d+\.\d+)') { $Matches[1] } else { "" }
-              $tags = git ls-remote --tags https://github.com/MealKit-Engine/MealKit.git |
-                  ForEach-Object { ($_ -split "`t")[1] -replace '^refs/tags/', '' } |
-                  Where-Object { $_ -match "^v$([regex]::Escape($minor))\.\d+$" } |
-                  Sort-Object { [int]($_ -split '\.')[-1] }
-              $ref = if ($tags) { @($tags)[-1] } else { "main" }
-          }
-          Write-Host "engine $ref"
-          "ref=$ref" >> $env:GITHUB_OUTPUT
       - name: Engine
         uses: actions/checkout@v7
         with:
           repository: MealKit-Engine/MealKit
-          ref: ${{ steps.engine.outputs.ref }}
+          ref: ${{ needs.engine.outputs.ref }}
           path: engine
       - name: MSVC environment
         if: runner.os == 'Windows'
@@ -77,16 +92,41 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ninja-build clang
       - name: Required source modules
-        shell: pwsh
-        run: |
-          # Source modules in module.txt "requires" are cloned beside the module as module-<name> (tools/check_module.ps1 and the
-          # module's tests/CMakeLists.txt look there). Engine modules aren't in that account and are skipped.
-          $line = Get-Content module/module.txt | Where-Object { $_ -match '^\s*requires\b' } | Select-Object -First 1
-          foreach ($dep in @("$line" -split '\s+' | Select-Object -Skip 1 | Where-Object { $_ -match '^[a-z][a-z0-9_]+$' })) {
-              git clone --depth 1 "https://github.com/KingProtea99/module-$dep" "module-$dep" 2>$null
-              if ($LASTEXITCODE -eq 0) { Write-Host "required module $dep" } else { Write-Host "required ${dep}: not a source module here, skipped" }
-          }
-          exit 0  # a skipped clone leaves its exit code behind, and the step would end with it
+        run: python registry/tools/fetch_requires.py module
       - name: Check module
         shell: pwsh
         run: registry/tools/check_module.ps1 -Module module -Engine engine -Build build
+
+  # view/, app/ and editor/ are in no headless build: this compiles them against the engine's headers (seconds, the engine isn't built)
+  code:
+    name: Code (engine ${{ needs.engine.outputs.ref }})
+    needs: engine
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Module
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ inputs.module-repo || github.repository }}
+          ref: ${{ inputs.module-ref || github.ref }}
+          path: module
+      - name: Registry tools
+        uses: actions/checkout@v7
+        with:
+          repository: MealKit-Engine/MealKit-Modules
+          ref: ${{ github.repository == 'MealKit-Engine/MealKit-Modules' && github.sha || 'v2' }}
+          path: registry
+      - name: Engine
+        uses: actions/checkout@v7
+        with:
+          repository: MealKit-Engine/MealKit
+          ref: ${{ needs.engine.outputs.ref }}
+          path: engine
+      - name: What the module's page still lacks
+        run: |
+          { echo '### The page on the registry site'; echo '```'; python3 registry/tools/preview_module.py --no-serve module; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build clang libx11-dev libxext-dev libxi-dev libxrandr-dev
+      - name: Required source modules
+        run: python3 registry/tools/fetch_requires.py module
+      - name: Compile the module's code
+        run: python3 registry/tools/check_code.py --engine engine --build engine-build module

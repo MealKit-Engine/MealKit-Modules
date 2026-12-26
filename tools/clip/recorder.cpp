@@ -2,9 +2,12 @@
 //   recorder <module> <width> <height> <fps> <fluent icon ttf> <script file>
 // Script, one step a line: wait s | move x y s | down | up | click | rclick | wheel n | record (frames before it are not
 // written). tools/record_clip.py builds and runs it; "crop" lines are for that script and are skipped here
+// A script of the one line "auto" finds the demo's controls and uses some of them; the rows worth keeping are printed as "crop top bottom".
+#include "marks.h"
 #include "mealkit/game/ModuleWindow.h"
 #include "mealkit/editor/ImGuiLayer.h"
 #include <imgui.h>
+#include <imgui_internal.h>
 #include <mkkit/Fonts.h>
 #include <mkkit/Style.h>
 #include <mkkit/Tokens.h>
@@ -13,8 +16,24 @@
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <map>
 #include <sstream>
 #include <vector>
+
+struct Item { ImVec2 min, max; };
+
+// The controls under a grid of mouse positions, without the demo's own clock row at the top and what comes after its "Look for"
+static std::vector<Item> findItems(const std::map<ImGuiID, Item>& found, float& top) {
+    std::vector<Item> items;
+    for (const auto& [id, i] : found) items.push_back(i);
+    std::sort(items.begin(), items.end(), [](const Item& a, const Item& b) { return a.min.y != b.min.y ? a.min.y < b.min.y : a.min.x < b.min.x; });
+    top = 0.0f;
+    if (items.empty()) return items;
+    const float row = items[0].min.y;
+    for (const Item& i : items) if (i.min.y < row + 8.0f) top = std::max(top, std::min(i.max.y, row + 40.0f) + 8.0f);
+    std::erase_if(items, [&](const Item& i) { return i.min.y < row + 8.0f || i.max.x - i.min.x < 8.0f || (g_clipEnd > 0.0f && i.min.y >= g_clipEnd); });
+    return items;
+}
 
 struct Target { int w, h; std::vector<float> px; };
 
@@ -74,7 +93,7 @@ int main(int argc, char** argv) {
     std::ifstream in(argv[6]);
     std::string line;
     ImVec2 mouse(-50, -50);
-    bool record = false, down = false;
+    bool record = false, down = false, still = false; // still: the demo's clock stands
     float ring = 0.0f;
     std::vector<unsigned char> out((size_t)(t.w * t.h) * 3);
     const auto frame = [&] {
@@ -84,7 +103,7 @@ int main(int argc, char** argv) {
         ImGui::SetNextWindowSize(io.DisplaySize);
         ImGui::Begin("demo", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoMove);
         mealkit::game::ModuleWindowContext context;
-        context.dt = dt;
+        context.dt = still ? 0.0f : dt;
         demo->draw(context);
         ImGui::End();
         ImDrawList* top = ImGui::GetForegroundDrawList();
@@ -116,7 +135,57 @@ int main(int argc, char** argv) {
         std::fwrite(out.data(), 1, out.size(), stdout);
     };
     const auto button = [&](int b, bool on) { io.AddMouseButtonEvent(b, on); down = on; frame(); };
-    while (std::getline(in, line)) {
+    std::stringstream steps;
+    steps << in.rdbuf();
+    if (steps.str().rfind("auto", 0) == 0) {
+        std::map<ImGuiID, Item> found;
+        still = true;
+        for (int i = 0; i < 3; ++i) frame();
+        for (float y = 4; y < (float)t.h; y += 8)
+            for (float x = 4; x < (float)t.w; x += 8) {
+                mouse = ImVec2(x, y);
+                frame();
+                const ImGuiID id = ImGui::GetCurrentContext()->HoveredId;
+                if (!id) continue;
+                const auto [at, first] = found.try_emplace(id, Item{mouse, mouse});
+                at->second.min = ImVec2(std::min(at->second.min.x, x), std::min(at->second.min.y, y));
+                at->second.max = ImVec2(std::max(at->second.max.x, x), std::max(at->second.max.y, y));
+            }
+        mouse = ImVec2(-50, -50);
+        frame();
+        still = false;
+        float top = 0.0f;
+        std::vector<Item> items = findItems(found, top);
+        float bottom = g_clipEnd;
+        if (bottom <= 0.0f) for (const Item& i : items) bottom = std::max(bottom, i.max.y + 16.0f);
+        bottom = std::min(bottom <= top + 60.0f ? (float)t.h : bottom, (float)t.h);
+        std::fprintf(stderr, "crop %d %d\n", (int)top, (int)bottom);
+
+        std::ostringstream path;
+        path << "move " << t.w * 0.45f << ' ' << (top + bottom) * 0.5f << " 0\nwait 0.6\nrecord\nwait 0.5\n";
+        size_t use = 6;
+        // A canvas (more than an eighth of the picture) is where the demo happens: cross it and click in it
+        const float area = (float)t.w * (bottom - top);
+        const auto big = [&](const Item& i) { return (i.max.x - i.min.x) * (std::min(i.max.y, bottom) - i.min.y) > area / 8.0f; };
+        for (const Item& i : items) {
+            if (!big(i)) continue;
+            const auto at = [&](float x, float y) { path << "move " << i.min.x + (i.max.x - i.min.x) * x << ' ' << i.min.y + (std::min(i.max.y, bottom) - i.min.y) * y << " 0.7\n"; };
+            at(0.3f, 0.35f); path << "wait 0.2\n"; at(0.65f, 0.4f); path << "click\nwait 0.5\n"; at(0.5f, 0.7f); path << "click\nwait 0.4\n";
+            use = 4;
+            break;
+        }
+        std::erase_if(items, big);
+        // Spread over the list, so not only the first group of settings is used
+        const size_t n = std::min(use, items.size());
+        for (size_t k = 0; k < (n < 3 ? n * 3 : n); ++k) { // a demo with one button is pressed three times
+            const Item& i = items[k % n * items.size() / n];
+            path << "move " << (i.min.x + i.max.x) * 0.5f << ' ' << (i.min.y + std::min(i.max.y, bottom)) * 0.5f << " 0.45\nclick\nwait 0.5\n";
+        }
+        path << "wait " << (n ? 0.6f : 4.0f) << '\n';
+        steps.str(path.str());
+        steps.clear();
+    }
+    while (std::getline(steps, line)) {
         std::istringstream s(line);
         std::string what;
         float x = 0, y = 0, z = 0;

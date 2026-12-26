@@ -31,3 +31,7 @@ MEALKIT_FIELD(mymodule::Counter, counter, {}, "Counter");
 |---|---|
 | `add(Counter&)` | Adds one; true when the limit was reached this time |
 | `fill(const Counter&)` | 0..1 for a fill bar (view) |
+
+## Version history
+
+- 0.1.0: first version

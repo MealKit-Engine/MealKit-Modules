@@ -24,6 +24,7 @@ const TEXT = {
     groups: { combat: "Combat and stats", characters: "Characters", world: "World", interface: "Interface", match: "Match", "": "Other" },
     contents: { ui: "Ready-made UI", demo: "Editor demo", system: "Works in game.compose" }, alone: "No other modules needed", onPage: "On this page", tags: "Tags",
     related: "Works well with ", kits: { combat: "Combat set", match: "Match set" }, kitAdd: "Adds all of them, already connected:", play: "Play", pause: "Pause", demo: "Editor demo",
+    tested: v => `Tested with engine ${v}`, lacks: "Preview. This page still lacks:", lacksNothing: "Preview. This page has everything.",
     sections: "Module docs", overview: "Overview", guide: "Guide", reference: "Reference",
   },
   ko: {
@@ -39,6 +40,7 @@ const TEXT = {
     groups: { combat: "전투와 능력치", characters: "캐릭터", world: "월드", interface: "인터페이스", match: "매치", "": "기타" },
     contents: { ui: "UI 포함", demo: "에디터 데모", system: "game.compose에서 사용 가능" }, alone: "다른 모듈 필요 없음", onPage: "이 페이지에서", tags: "태그",
     related: "함께 쓰기 좋은 모듈: ", kits: { combat: "전투 세트", match: "매치 세트" }, kitAdd: "서로 연결된 상태로 한 번에 추가합니다:", play: "재생", pause: "일시 정지", demo: "에디터 데모",
+    tested: v => `엔진 ${v}에서 테스트됨`, lacks: "미리보기입니다. 이 페이지에 아직 없는 것:", lacksNothing: "미리보기입니다. 빠진 것이 없습니다.",
     sections: "모듈 문서", overview: "개요", guide: "가이드", reference: "레퍼런스",
   },
 };
@@ -91,14 +93,18 @@ function badge(m) {
 }
 
 // "owner/repo" → file URL at that commit (raw) and the human-facing URL (blob)
-function rawUrl(m, commit, path) { return m.repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + `/${commit}/${path}`; }
+// files: the folder of a module shown by tools/preview_module.py, which is on no server yet
+function rawUrl(m, commit, path) { return m.files && commit === m.versions[0].commit ? ROOT + m.files + path : m.repo.replace("https://github.com/", "https://raw.githubusercontent.com/") + `/${commit}/${path}`; }
+// The module's own cover or clip, else the one the registry made from its demo (tools/make_clips.py)
+function picture(m, kind) { return m.made?.[kind] ? ROOT + m.made[kind] : m[kind] ? rawUrl(m, m.versions[0].commit, m[kind]) : ""; }
 function blobUrl(m, commit, path) { return `${m.repo}/blob/${commit}/${path}`; }
 
 // The list picture: the module's cover.png, else the corner of its demo.png where the demo draws, else its icon
 function cover(m) {
   const box = el("div", { class: "cover" }), icon = badge(m);
-  if (!m.cover) { box.append(icon); return box; }
-  const img = el("img", { src: rawUrl(m, m.versions[0].commit, m.cover), alt: "", loading: "lazy", class: m.cover.endsWith("/demo.png") ? "demo" : null });
+  const src = picture(m, "cover");
+  if (!src) { box.append(icon); return box; }
+  const img = el("img", { src, alt: "", loading: "lazy", class: src.endsWith("/demo.png") ? "demo" : null });
   img.addEventListener("error", () => img.replaceWith(icon));
   box.append(img);
   return box;
@@ -129,19 +135,19 @@ function related(m) {
 // The demo in motion instead of its still picture. Stopped, it is one frame drawn on a canvas, so the page keeps its shape.
 // It waits for the button when the system asks for less motion. onFail: the clip can't be loaded
 function clip(m, onFail) {
-  const picture = el("img", { alt: `${m.title}: ${t.demo}` }), frame = el("canvas", { role: "img", "aria-label": picture.alt });
+  const moving = el("img", { alt: `${m.title}: ${t.demo}` }), frame = el("canvas", { role: "img", "aria-label": moving.alt });
   const button = el("button", { type: "button", onclick: () => play(!on) });
   let on = false;
-  const play = next => { on = next; picture.hidden = !on; frame.hidden = on; button.textContent = on ? t.pause : t.play; if (!on) draw(); };
+  const play = next => { on = next; moving.hidden = !on; frame.hidden = on; button.textContent = on ? t.pause : t.play; if (!on) draw(); };
   const draw = () => {
-    if (!picture.naturalWidth) return;
-    frame.width = picture.naturalWidth; frame.height = picture.naturalHeight;
-    frame.getContext("2d").drawImage(picture, 0, 0);
+    if (!moving.naturalWidth) return;
+    frame.width = moving.naturalWidth; frame.height = moving.naturalHeight;
+    frame.getContext("2d").drawImage(moving, 0, 0);
   };
-  picture.addEventListener("load", () => { if (!on) draw(); });
-  const box = el("div", { class: "shot" }, picture, frame, button);
-  picture.addEventListener("error", () => onFail ? box.replaceWith(onFail) : box.remove());
-  picture.src = rawUrl(m, m.versions[0].commit, m.clip);
+  moving.addEventListener("load", () => { if (!on) draw(); });
+  const box = el("div", { class: "shot" }, moving, frame, button);
+  moving.addEventListener("error", () => onFail ? box.replaceWith(onFail) : box.remove());
+  moving.src = picture(m, "clip");
   play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
   return box;
 }
@@ -191,6 +197,7 @@ function renderList(params) {
       return words.every(w => text.includes(w)) && (!state.tag || m.tags.includes(state.tag)) && (!state.engine || engines(m).includes(state.engine));
     });
     count.textContent = hits.length ? t.count(hits.length, index.modules.length) : t.none;
+    hits.sort((a, b) => Boolean(b.complete) - Boolean(a.complete));  // a complete page first; the rest stays by name
     // By purpose. Modules without a category come last, and one group alone needs no heading
     const groups = Object.keys(t.groups).map(id => [id, hits.filter(m => (t.groups[m.category] ? m.category : "") === id)]).filter(([, of]) => of.length);
     list.replaceChildren(...groups.map(([id, of]) => el("section", {},
@@ -320,7 +327,7 @@ function renderModule(m, version, startTab) {
       if (doc.firstElementChild?.tagName === "H1") doc.firstElementChild.remove();  // the page already has the title
       fixLinks(doc, m, v.commit, path);
       panels.overview.replaceChildren();
-      splitDoc(doc, panels, v === m.versions[0] && m.clip ? still => clip(m, still) : null);
+      splitDoc(doc, panels, v === m.versions[0] && picture(m, "clip") ? still => clip(m, still) : null);
       if (features) panels.overview.prepend(features);
       addContents(panels.guide);
     } catch (e) {
@@ -334,6 +341,7 @@ function renderModule(m, version, startTab) {
       el("div", {},
         el("div", { class: "head" }, badge(m),
           el("div", {}, el("h1", {}, m.title, " ", el("span", { class: "name" }, m.name)), el("p", {}, summaryOf(m)), facts(m, v))),
+        m.checklist ? el("div", { class: "todo" }, el("strong", {}, m.checklist.length ? t.lacks : t.lacksNothing), el("ul", {}, m.checklist.map(x => el("li", {}, x)))) : null,
         docLang && docLang !== lang && t.docsLanguage ? el("p", { class: "note" }, t.docsLanguage) : null, tabs, TABS.map(id => panels[id])),
       el("aside", {},
         el("h2", {}, t.add),
@@ -344,6 +352,7 @@ function renderModule(m, version, startTab) {
         el("div", {}, `v${v.version} · ${t.onEngine(v.engine)} · ${m.license}`),
         needs(v),
         checksLine(v),
+        v === m.versions[0] && m.tested?.engine ? el("div", {}, el("a", { class: "ok", href: m.tested.run, title: m.tested.date }, t.tested(m.tested.engine))) : null,
         el("div", { class: "meta" }, el("a", { href: `${m.repo}/tree/${v.tag}` }, t.source), el("span", {}, `commit ${v.commit.slice(0, 10)}`)),
         el("h2", {}, t.tags),
         el("div", { class: "meta" }, m.tags.map(tag => el("a", { class: "tag", href: `#/?tag=${encodeURIComponent(tag)}` }, tag))),
