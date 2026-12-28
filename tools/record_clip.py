@@ -74,8 +74,11 @@ def record(module, engine, build, flags, work, out=None):
                 for path, _, files in os.walk(os.path.join(include, required, folder)):
                     sources += sorted(os.path.join(path, f) for f in files if f.endswith(".cpp"))
     exe = os.path.join(work, name)
+    editor = next((f for f in (f"{build}/editor/libmealkit_editor.a", f"{build}/engine/libmealkit_editor.a") if os.path.isfile(f)), None)  # engine/ before 0.9.73
+    if not editor:
+        raise ValueError(f"{build} has no libmealkit_editor.a: build the target mealkit_editor")
     subprocess.run(["clang++", *flags, "-I", include, "-include", os.path.join(HERE, "clip", "marks.h"), *sources, "-fuse-ld=lld", f"-Wl,-rpath,{build}/engine",
-                    f"{build}/engine/libmealkit_editor.a", f"{build}/engine/libmealkit.so", "-o", exe], check=True)
+                    editor, f"{build}/engine/libmealkit.so", "-o", exe], check=True)
     run = subprocess.run([exe, name, str(WIDTH), str(HEIGHT), str(FPS), os.path.join(engine, "third_party/fluent-icons/FluentSystemIcons-Regular.ttf"), script],
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=300)
     said = run.stderr.decode("utf-8", "replace")
