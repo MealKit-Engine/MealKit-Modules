@@ -1222,6 +1222,74 @@
    ]
   },
   {
+   "name": "quest",
+   "repo": "https://github.com/KingProtea99/module-quest",
+   "author": "KingProtea99",
+   "title": "Quests",
+   "summary": "Quests with counted objectives, time limits and follow-up quests",
+   "category": "match",
+   "features": [
+    "Quests written as table rows",
+    "Counted and optional objectives",
+    "Time limits and follow-up quests",
+    "Saved between matches",
+    "Ready-made quest tracker"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "목표 개수, 제한 시간, 이어지는 퀘스트를 갖춘 퀘스트",
+     "features": [
+      "테이블 한 줄로 쓰는 퀘스트",
+      "개수 목표와 선택 목표",
+      "제한 시간과 이어지는 퀘스트",
+      "매치가 끝나도 남는 진행 상황",
+      "바로 쓰는 퀘스트 표시창"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "quest",
+    "objective",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.73",
+    "run": "https://github.com/KingProtea99/module-quest/actions/runs/52358464715",
+    "date": "2026-12-28"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "1ec0599d6a557bb178093a367505dc23fd8ea9a9",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "screens",
    "repo": "https://github.com/KingProtea99/module-screens",
    "author": "KingProtea99",
@@ -1578,6 +1646,72 @@
      "commit": "83c05f0211c2edd8c7c529a620ca4bd120d8d5f6",
      "engine": "0.9",
      "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "vehicle",
+   "repo": "https://github.com/KingProtea99/module-vehicle",
+   "author": "KingProtea99",
+   "title": "Vehicles",
+   "summary": "Drivable cars with suspension, tire grip, drifting and jumps",
+   "category": "characters",
+   "features": [
+    "Suspension and tire grip",
+    "Handbrake drifts and jumps",
+    "Front, rear or all wheel drive",
+    "Turns itself back over",
+    "Same result on every peer"
+   ],
+   "contents": [
+    "demo"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "서스펜션, 타이어 접지력, 드리프트, 점프를 갖춘 자동차",
+     "features": [
+      "서스펜션과 타이어 접지력",
+      "핸드브레이크 드리프트와 점프",
+      "앞바퀴, 뒷바퀴, 네 바퀴 구동",
+      "뒤집히면 다시 일어남",
+      "모든 참가자에게 같은 결과"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "physics",
+    "vehicle",
+    "car"
+   ],
+   "icon": "physics",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.73",
+    "run": "https://github.com/KingProtea99/module-vehicle/actions/runs/52358468203",
+    "date": "2026-12-28"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "f797fcb41433d4ab8e37cf117d96dd5c9cc29a15",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "physics",
+       "version": "0.3"
+      }
+     ],
      "docs": {
       "en": "docs/index.md"
      },
