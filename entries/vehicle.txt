@@ -1,0 +1,4 @@
+@format module-entry 1
+name vehicle
+repo https://github.com/KingProtea99/module-vehicle
+author KingProtea99
