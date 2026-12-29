@@ -1,0 +1,4 @@
+@format module-entry 1
+name upgrades
+repo https://github.com/KingProtea99/module-upgrades
+author KingProtea99

@@ -1,0 +1,4 @@
+@format module-entry 1
+name waves
+repo https://github.com/KingProtea99/module-waves
+author KingProtea99
