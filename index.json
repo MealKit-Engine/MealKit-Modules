@@ -393,12 +393,14 @@
    "category": "interface",
    "features": [
     "Choices, flags and events",
+    "Started from game data, no code",
     "Typewriter text",
     "Ready-made dialogue box"
    ],
    "contents": [
     "ui",
-    "demo"
+    "demo",
+    "system"
    ],
    "cover": "media/cover.png",
    "clip": "media/demo.webp",
@@ -408,6 +410,7 @@
      "summary": "텍스트 스크립트로 쓰는 분기 대화와 대화 상자",
      "features": [
       "선택지, 플래그, 이벤트",
+      "코드 없이 게임 데이터로 시작",
       "한 글자씩 나오는 텍스트",
       "바로 쓰는 대화 상자"
      ]
@@ -422,12 +425,68 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.55",
-    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/51944385287",
-    "date": "2026-12-26"
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/52498836302",
+    "date": "2026-12-29"
    },
-   "latest": "0.3.1",
+   "latest": "0.6.0",
    "versions": [
+    {
+     "version": "0.6.0",
+     "tag": "v0.6.0",
+     "commit": "dea47cc58bb6ecd7ba874e87faac32f4f5988f4e",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "audio",
+       "version": "0.1.19"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.5.0",
+     "tag": "v0.5.0",
+     "commit": "f37e9108ae7475bb73fb928485fdd84fa656b082",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "ui",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.4.0",
+     "tag": "v0.4.0",
+     "commit": "1162df481a9afc5276fa01d51d09a80ca98a8705",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "ui",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.1",
      "tag": "v0.3.1",
@@ -1264,11 +1323,11 @@
    "summary": "Quests with counted objectives, time limits and follow-up quests",
    "category": "match",
    "features": [
-    "Quests written as table rows",
+    "Quests written as text, no code",
     "Counted and optional objectives",
     "Time limits and follow-up quests",
     "Saved between matches",
-    "Ready-made quest tracker"
+    "Started and finished by dialogue"
    ],
    "contents": [
     "ui",
@@ -1282,11 +1341,11 @@
     "ko": {
      "summary": "목표 개수, 제한 시간, 이어지는 퀘스트를 갖춘 퀘스트",
      "features": [
-      "테이블 한 줄로 쓰는 퀘스트",
+      "코드 없이 글로 쓰는 퀘스트",
       "개수 목표와 선택 목표",
       "제한 시간과 이어지는 퀘스트",
       "매치가 끝나도 남는 진행 상황",
-      "바로 쓰는 퀘스트 표시창"
+      "대화로 시작하고 끝내는 퀘스트"
      ]
     }
    },
@@ -1300,12 +1359,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.73",
-    "run": "https://github.com/KingProtea99/module-quest/actions/runs/52358464715",
-    "date": "2026-12-28"
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-quest/actions/runs/52523294571",
+    "date": "2026-12-29"
    },
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "d1894979b1711c27258458e2c5ebff09b8612cff",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -1334,7 +1409,7 @@
    "features": [
     "Title, menu, pause and results",
     "LAN, address and Steam rooms",
-    "Lobby: ready, chat, players on one PC",
+    "Lobby: ready, chat, block and report",
     "Replace any screen with your own"
    ],
    "contents": [
@@ -1350,7 +1425,7 @@
      "features": [
       "타이틀, 메뉴, 일시 정지, 결과",
       "LAN, 주소, Steam 방",
-      "준비, 채팅, 한 PC의 여러 플레이어가 있는 로비",
+      "준비, 채팅, 차단과 신고가 있는 로비",
       "원하는 화면만 교체"
      ]
     }
@@ -1363,14 +1438,50 @@
    ],
    "icon": "ui",
    "license": "MIT",
-   "complete": true,
+   "complete": false,
    "tested": {
-    "engine": "0.9.73",
-    "run": "https://github.com/KingProtea99/module-screens/actions/runs/52502157747",
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-screens/actions/runs/52525480995",
     "date": "2026-12-29"
    },
-   "latest": "0.4.0",
+   "latest": "0.5.1",
    "versions": [
+    {
+     "version": "0.5.1",
+     "tag": "v0.5.1",
+     "commit": "9d86f1eaef32aa7a7c49e003a0aafae9f33daf60",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game",
+       "version": "0.2"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      },
+      {
+       "name": "loc",
+       "version": "0.2"
+      },
+      {
+       "name": "settings",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1.6"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.4.0",
      "tag": "v0.4.0",
