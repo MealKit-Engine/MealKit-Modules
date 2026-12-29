@@ -1,6 +1,6 @@
 """MealKit module registry: checks entries/*.txt and builds index.json.
 
-Entry files contain only name/repo/author. Version/summary/tags/engine/dependencies are read from module.txt
+Entry files contain only name/repo/author (and "needs", below). Version/summary/tags/engine/dependencies are read from module.txt
 at each v* tag of the module repo (so the information isn't in two places). There are no official modules or official badges.
 
   python tools/build_index.py                  check all entry files + write index.json
@@ -28,7 +28,7 @@ NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,31}$")
 RESERVED = {"mealkit", "sim", "view", "game", "assets", "modules", "std", "core", "net", "ui", "editor"}
 REPO_RE = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(\.git)?$")
 SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-ENGINE_RE = re.compile(r"^\d+\.\d+$")
+ENGINE_RE = re.compile(r"^\d+\.\d+(\.\d+)?$")  # 0.9: every 0.9 engine. 0.9.74: 0.9 engines from 0.9.74 on
 # Limits that keep the site readable at a glance (tools/check_module.ps1 has the same ones)
 CATEGORIES = ("combat", "characters", "world", "interface", "match")
 SUMMARY_MAX, FEATURE_MAX, FEATURES_MIN, FEATURES_MAX = 80, 40, 3, 5
@@ -95,8 +95,8 @@ def read_entry(path, errors, allow_local):
     for key in dup:
         errors.add(where, f"'{key}' appears twice")
     for key in kv:
-        if key not in ("name", "repo", "author"):
-            errors.add(where, f"unknown key '{key}' (an entry holds only name, repo, author; the rest comes from module.txt)")
+        if key not in ("name", "repo", "author", "needs"):
+            errors.add(where, f"unknown key '{key}' (an entry holds only name, repo, author, needs; the rest comes from module.txt)")
     name, repo, author = kv.get("name", ""), kv.get("repo", ""), kv.get("author", "")
     if name != file_name:
         errors.add(where, f"name '{name}' must match the file name '{file_name}'")
@@ -111,7 +111,25 @@ def read_entry(path, errors, allow_local):
         repo = f"https://github.com/{m.group(1)}/{m.group(2)}"
     elif not (allow_local and os.path.isdir(repo)):
         errors.add(where, f"repo '{repo}' must be https://github.com/<owner>/<repo>")
-    return {"name": name, "repo": repo, "author": author, "owner": owner, "where": where}
+    needs = []
+    for item in filter(None, (p.strip() for p in kv.get("needs", "").split("|"))):
+        words = item.split()
+        if len(words) == 2 and SEMVER_RE.match(words[0]) and SEMVER_RE.match(words[1]):
+            needs.append(tuple(words))
+        else:
+            errors.add(where, f"needs '{item}' must be '<module version> <engine version>', both MAJOR.MINOR.PATCH")
+    return {"name": name, "repo": repo, "author": author, "owner": owner, "where": where, "needs": needs}
+
+
+def engine_needed(entry, version, engine):
+    """The engine a version is listed with. For tags that say only MAJOR.MINOR but don't build with every such engine, the entry's
+    'needs 0.4.0 0.9.74' lists 0.4.0 and later with engine 0.9.74. Engines up to 0.9.74 offer only versions listed with exactly
+    their MAJOR.MINOR, so they keep the newest version before it."""
+    for since, needed in entry["needs"]:
+        same_minor = needed.split(".")[:2] == engine.split(".")[:2]
+        if same_minor and version_key(version) >= version_key(since) and [int(x) for x in needed.split(".")] > [int(x) for x in engine.split(".")]:
+            engine = needed
+    return engine
 
 
 def parse_requires(words):
@@ -217,7 +235,7 @@ def check_version(entry, tag, commit, work, errors, strict=False):
     if kv.get("version") != tag[1:]:
         errors.add(where, f"module.txt version '{kv.get('version')}' differs from the tag '{tag}'"); ok = False
     if not ENGINE_RE.match(kv.get("engine", "")):
-        errors.add(where, f"module.txt engine '{kv.get('engine')}' must be MAJOR.MINOR"); ok = False
+        errors.add(where, f"module.txt engine '{kv.get('engine')}' must be MAJOR.MINOR or MAJOR.MINOR.PATCH"); ok = False
     licenses = [n for n in os.listdir(dst) if n.upper().startswith("LICENSE")]
     if not licenses:
         errors.add(where, "LICENSE is missing"); ok = False
@@ -333,7 +351,7 @@ def build(entries, errors, previous, strict=False):
                 elif tag == newest and "complete" not in v:  # listed before the index had these fields: read them once
                     v = (check_version(entry, tag, commit, work, errors) or v) | {"checks": v.get("checks", {})}
                 if v:
-                    versions.append(v)
+                    versions.append(v | {"engine": engine_needed(entry, v["version"], v["engine"])})
             if not versions:
                 errors.add(entry["where"], "no valid v<MAJOR.MINOR.PATCH> tag")
                 continue

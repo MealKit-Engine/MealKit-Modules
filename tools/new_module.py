@@ -26,13 +26,13 @@ def main():
     ap.add_argument("--author", required=True)
     ap.add_argument("--owner", default="", help="GitHub owner for links (default: author)")
     ap.add_argument("--title", default="")
-    ap.add_argument("--engine", default="0.5", help="engine MAJOR.MINOR")
+    ap.add_argument("--engine", default="0.5", help="engine MAJOR.MINOR, or MAJOR.MINOR.PATCH when an older one won't do")
     a = ap.parse_args()
 
     if not NAME_RE.match(a.name) or a.name in RESERVED:
         sys.exit(f"name '{a.name}' must be 2-32 of a-z 0-9 _, start with a letter, and not be reserved")
-    if not re.match(r"^\d+\.\d+$", a.engine):
-        sys.exit("--engine must be MAJOR.MINOR")
+    if not re.match(r"^\d+\.\d+(\.\d+)?$", a.engine):
+        sys.exit("--engine must be MAJOR.MINOR or MAJOR.MINOR.PATCH")
     if os.path.exists(a.dest) and os.listdir(a.dest):
         sys.exit(f"{a.dest} is not empty")
 

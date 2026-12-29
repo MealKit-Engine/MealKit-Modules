@@ -1,7 +1,8 @@
 # Shared module CI. Module repos call it in one line (template/.github/workflows/ci.yml):
-#   uses: MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v2
+#   uses: MealKit-Engine/MealKit-Modules/.github/workflows/module.yml@v3
 # Registry submission PRs (registry.yml) check new modules with the same workflow. The checks live in one place, tools/check_module.ps1.
-# The engine is fetched at the newest engine tag v<MAJOR.MINOR>.* matching module.txt's engine (MAJOR.MINOR). main if there's no such tag.
+# The engine is fetched at the newest engine tag v<MAJOR.MINOR>.* matching module.txt's engine (MAJOR.MINOR).
+# With engine MAJOR.MINOR.PATCH the tag must be that one or newer. main if there's no such tag.
 name: Module
 
 on:
@@ -42,11 +43,12 @@ jobs:
         run: |
           $ref = "${{ inputs.engine-ref }}"
           if (-not $ref) {
-              $line = Get-Content module/module.txt | Where-Object { $_ -match '^\s*engine\s+(\d+\.\d+)\s*$' } | Select-Object -First 1
+              $line = Get-Content module/module.txt | Where-Object { $_ -match '^\s*engine\s+\d+\.\d+(\.\d+)?\s*$' } | Select-Object -First 1
               $minor = if ($line -match '(\d+\.\d+)') { $Matches[1] } else { "" }
+              $patch = if ($line -match '\d+\.\d+\.(\d+)') { [int]$Matches[1] } else { 0 }
               $tags = git ls-remote --tags https://github.com/MealKit-Engine/MealKit.git |
                   ForEach-Object { ($_ -split "`t")[1] -replace '^refs/tags/', '' } |
-                  Where-Object { $_ -match "^v$([regex]::Escape($minor))\.\d+$" } |
+                  Where-Object { $_ -match "^v$([regex]::Escape($minor))\.\d+$" -and [int]($_ -split '\.')[-1] -ge $patch } |
                   Sort-Object { [int]($_ -split '\.')[-1] }
               $ref = if ($tags) { @($tags)[-1] } else { "main" }
           }
@@ -73,7 +75,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: MealKit-Engine/MealKit-Modules
-          ref: ${{ github.repository == 'MealKit-Engine/MealKit-Modules' && github.sha || 'v2' }}
+          ref: ${{ github.repository == 'MealKit-Engine/MealKit-Modules' && github.sha || 'v3' }}
           path: registry
       - name: Engine
         uses: actions/checkout@v7
@@ -113,7 +115,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: MealKit-Engine/MealKit-Modules
-          ref: ${{ github.repository == 'MealKit-Engine/MealKit-Modules' && github.sha || 'v2' }}
+          ref: ${{ github.repository == 'MealKit-Engine/MealKit-Modules' && github.sha || 'v3' }}
           path: registry
       - name: Engine
         uses: actions/checkout@v7

@@ -19,10 +19,10 @@ Each module lives in its own repository. This repository holds only:
 ## Make a module
 
 ```
-python tools/new_module.py <name> <folder> --author "<you>" --owner <github owner> [--engine <MAJOR.MINOR>]
+python tools/new_module.py <name> <folder> --author "<you>" --owner <github owner> [--engine <version>]
 ```
 
-`--engine` sets `engine` in `module.txt` and `docs/index.md` (the script's default is `0.5`, so pass `--engine 0.9` for the current engine).
+`--engine` sets `engine` in `module.txt` and `docs/index.md` (the script's default is `0.5`, so pass `--engine 0.9` for the current engine). `engine 0.9` means the module builds with every 0.9 engine. When it uses something newer, name the first engine that has it, `engine 0.9.74`: engines before it then keep offering your last version that builds with them, and CI tests yours with that engine or a newer one (`main` until it is released). This needs `module.yml@v3` in the module's `ci.yml`.
 
 Write the code in `sim/` (deterministic, takes only the module's own state), `view/`, `app/` (screens and session code the game calls from its own `app/`, engine 0.9.8+), `editor/` (the module's own editor windows and its demo, engine 0.9.56+) and `assets/` (with `assets/strings/<lang>.txt` for the module's text), document it in `docs/index.md`, then push and tag `v0.1.0` (same as `version` in `module.txt`). The template's `.github/workflows/ci.yml` runs the shared CI on every push. Its `tag.yml` creates the tag for you on GitHub: Actions > Tag > Run workflow, with the tag and the full id of a commit on `main`.
 
@@ -77,7 +77,7 @@ repo https://github.com/KingProtea99/module-cooldown
 author KingProtea99
 ```
 
-The name is first come, first served. Version, summary, tags, engine version and requirements come from the module's tags and `module.txt`, never from the entry. CI checks the entry and every `v*` tag (`module.txt` name and version match the tag, `LICENSE`, `docs/index.md`), then builds the newest tag with the shared workflow. A person reads the pull request and merges it after CI passes. CI does not review the code: a module runs inside the editor and the game, so read what you add.
+The name is first come, first served. Version, summary, tags, engine version and requirements come from the module's tags and `module.txt`, never from the entry, with one exception: `needs 0.4.0 0.9.74` in the entry lists version 0.4.0 and later with engine 0.9.74, for tags that are already out and say only `engine 0.9`. Several are separated by ` | `. CI checks the entry and every `v*` tag (`module.txt` name and version match the tag, `LICENSE`, `docs/index.md`), then builds the newest tag with the shared workflow. A person reads the pull request and merges it after CI passes. CI does not review the code: a module runs inside the editor and the game, so read what you add.
 
 The repository must be public. Once a version is listed, do not move its tag; publish a new version instead.
 
