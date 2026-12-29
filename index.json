@@ -154,12 +154,36 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.55",
-    "run": "https://github.com/KingProtea99/module-camrig/actions/runs/51944378820",
-    "date": "2026-12-26"
+    "engine": "0.9.73",
+    "run": "https://github.com/KingProtea99/module-camrig/actions/runs/52363930994",
+    "date": "2026-12-28"
    },
-   "latest": "0.3.1",
+   "latest": "0.3.2",
    "versions": [
+    {
+     "version": "0.3.2",
+     "tag": "v0.3.2",
+     "commit": "e41e52bedd965dea4ff890ccbdff995cd35a1640",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "camera",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "render",
+       "version": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.1",
      "tag": "v0.3.1",
@@ -1041,7 +1065,7 @@
    "category": "world",
    "features": [
     "Zones that apply effects",
-    "Platforms along a path",
+    "Platforms and lifts along a path",
     "Items that come back",
     "Rules set in table rows"
    ],
@@ -1057,7 +1081,7 @@
      "summary": "트리거 영역, 움직이는 발판, 타이머, 아이템 생성",
      "features": [
       "효과를 주는 영역",
-      "경로를 따라 움직이는 발판",
+      "경로를 따라 움직이는 발판과 승강기",
       "다시 나타나는 아이템",
       "테이블로 정하는 규칙"
      ]
@@ -1070,12 +1094,23 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.55",
-    "run": "https://github.com/KingProtea99/module-objects/actions/runs/51944408041",
-    "date": "2026-12-26"
+    "engine": "0.9.73",
+    "run": "https://github.com/KingProtea99/module-objects/actions/runs/52466963635",
+    "date": "2026-12-29"
    },
-   "latest": "0.5.1",
+   "latest": "0.6.0",
    "versions": [
+    {
+     "version": "0.6.0",
+     "tag": "v0.6.0",
+     "commit": "64de108adf7c0c28638add9c10d5ade6f2240e60",
+     "engine": "0.9",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.5.1",
      "tag": "v0.5.1",
@@ -1294,29 +1329,120 @@
    "repo": "https://github.com/KingProtea99/module-screens",
    "author": "KingProtea99",
    "title": "Screen flow",
-   "summary": "Title, menu, join (LAN rooms, address, Steam), lobby with chat, loading, pause and results screens over the engine's match service",
-   "category": "",
-   "features": [],
+   "summary": "Every screen around a match, from title to results",
+   "category": "match",
+   "features": [
+    "Title, menu, pause and results",
+    "LAN, address and Steam rooms",
+    "Lobby: ready, chat, players on one PC",
+    "Replace any screen with your own"
+   ],
    "contents": [
     "ui",
     "demo"
    ],
-   "cover": "docs/images/demo.png",
-   "clip": "",
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
    "with": [],
-   "text": {},
+   "text": {
+    "ko": {
+     "summary": "타이틀부터 결과까지 매치에 필요한 모든 화면",
+     "features": [
+      "타이틀, 메뉴, 일시 정지, 결과",
+      "LAN, 주소, Steam 방",
+      "준비, 채팅, 한 PC의 여러 플레이어가 있는 로비",
+      "원하는 화면만 교체"
+     ]
+    }
+   },
    "tags": [
     "ui",
     "menu",
     "lobby",
     "multiplayer"
    ],
-   "icon": "menu",
+   "icon": "ui",
    "license": "MIT",
-   "complete": false,
-   "tested": {},
-   "latest": "0.3.0",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.73",
+    "run": "https://github.com/KingProtea99/module-screens/actions/runs/52502157747",
+    "date": "2026-12-29"
+   },
+   "latest": "0.4.0",
    "versions": [
+    {
+     "version": "0.4.0",
+     "tag": "v0.4.0",
+     "commit": "86946fbdebb4b254a16dbcdbacf01f1d1c58a06a",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game",
+       "version": "0.2"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      },
+      {
+       "name": "loc",
+       "version": "0.2"
+      },
+      {
+       "name": "settings",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1.6"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.3.3",
+     "tag": "v0.3.3",
+     "commit": "09dc76d0a2877d2dc710f26d429e7ce901785fae",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game",
+       "version": "0.2"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      },
+      {
+       "name": "loc",
+       "version": "0.2"
+      },
+      {
+       "name": "settings",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1.6"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.0",
      "tag": "v0.3.0",
@@ -1658,30 +1784,31 @@
    "repo": "https://github.com/KingProtea99/module-vehicle",
    "author": "KingProtea99",
    "title": "Vehicles",
-   "summary": "Drivable cars with suspension, tire grip, drifting and jumps",
+   "summary": "Drivable cars and motorbikes with suspension, tire grip, drifting and jumps",
    "category": "characters",
    "features": [
     "Suspension and tire grip",
+    "Motorbikes that lean into turns",
     "Handbrake drifts and jumps",
-    "Front, rear or all wheel drive",
-    "Turns itself back over",
-    "Same result on every peer"
+    "Boosts and rules from game data",
+    "Turns itself back over"
    ],
    "contents": [
-    "demo"
+    "demo",
+    "system"
    ],
    "cover": "media/cover.png",
    "clip": "media/demo.webp",
    "with": [],
    "text": {
     "ko": {
-     "summary": "서스펜션, 타이어 접지력, 드리프트, 점프를 갖춘 자동차",
+     "summary": "서스펜션, 타이어 접지력, 드리프트, 점프를 갖춘 자동차와 오토바이",
      "features": [
       "서스펜션과 타이어 접지력",
+      "커브에서 기울어지는 오토바이",
       "핸드브레이크 드리프트와 점프",
-      "앞바퀴, 뒷바퀴, 네 바퀴 구동",
-      "뒤집히면 다시 일어남",
-      "모든 참가자에게 같은 결과"
+      "게임 데이터로 정하는 부스트와 규칙",
+      "뒤집히면 다시 일어남"
      ]
     }
    },
@@ -1689,18 +1816,35 @@
     "gameplay",
     "physics",
     "vehicle",
-    "car"
+    "car",
+    "motorbike"
    ],
    "icon": "physics",
    "license": "MIT",
    "complete": true,
    "tested": {
     "engine": "0.9.73",
-    "run": "https://github.com/KingProtea99/module-vehicle/actions/runs/52358468203",
-    "date": "2026-12-28"
+    "run": "https://github.com/KingProtea99/module-vehicle/actions/runs/52466967492",
+    "date": "2026-12-29"
    },
-   "latest": "0.1.0",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "f3da0b5f3910013e72c3f0afd782b63b898fc899",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "physics",
+       "version": "0.3"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
