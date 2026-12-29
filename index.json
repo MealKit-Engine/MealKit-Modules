@@ -283,6 +283,152 @@
    ]
   },
   {
+   "name": "checkpoint",
+   "repo": "https://github.com/KingProtea99/module-checkpoint",
+   "author": "KingProtea99",
+   "title": "Checkpoints",
+   "summary": "Respawn points reached in order, and the way back to them after a fall",
+   "category": "world",
+   "features": [
+    "Points placed in the level",
+    "For each player or the whole team",
+    "Return after a wait, then protection",
+    "Limited returns",
+    "Progress and \"Checkpoint reached\""
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "objects",
+    "health",
+    "matchflow"
+   ],
+   "text": {
+    "ko": {
+     "summary": "순서대로 지나는 체크포인트와 떨어졌을 때의 부활",
+     "features": [
+      "레벨에 배치하는 지점",
+      "플레이어마다 또는 팀 전체로",
+      "잠시 뒤 부활하고 잠깐 보호",
+      "부활 횟수 제한",
+      "진행도와 \"체크포인트 도달\" 알림"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "respawn",
+    "savepoint",
+    "platformer",
+    "coop",
+    "ui"
+   ],
+   "icon": "map",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-checkpoint/actions/runs/52561250660",
+    "date": "2026-12-29"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "a50b9ceb14010204e75235808f96a4f7304f28ed",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "combo",
+   "repo": "https://github.com/KingProtea99/module-combo",
+   "author": "KingProtea99",
+   "title": "Combos",
+   "summary": "Attack chains with input windows, cancels on hit and exact hit timing",
+   "category": "combat",
+   "features": [
+    "Moves and chains written as text",
+    "Early presses are remembered",
+    "Cancels that need a hit",
+    "Attack speed and staggers",
+    "Shows which buttons go on"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "health",
+    "effects"
+   ],
+   "text": {
+    "ko": {
+     "summary": "입력 타이밍, 적중 시 캔슬, 정확한 타격 시점을 갖춘 연속 공격",
+     "features": [
+      "글로 쓰는 동작과 연속기",
+      "조금 일찍 눌러도 기억하는 선입력",
+      "맞혀야 이어지는 캔슬",
+      "공격 속도와 경직",
+      "이어지는 버튼 표시"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "combo",
+    "attack",
+    "melee",
+    "fighting"
+   ],
+   "icon": "combat",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-combo/actions/runs/52561253701",
+    "date": "2026-12-29"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "1b4f9479f5f5132ee7a869b80a7b4511b823bef6",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "cooldown",
    "repo": "https://github.com/KingProtea99/module-cooldown",
    "author": "KingProtea99",
@@ -426,11 +572,35 @@
    "complete": true,
    "tested": {
     "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/52498836302",
+    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/52548167715",
     "date": "2026-12-29"
    },
-   "latest": "0.6.0",
+   "latest": "0.6.1",
    "versions": [
+    {
+     "version": "0.6.1",
+     "tag": "v0.6.1",
+     "commit": "203f17f3663f4f9d0c979f2a743bf0345dd0d1f7",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "audio",
+       "version": "0.1.19"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.6.0",
      "tag": "v0.6.0",
@@ -911,6 +1081,73 @@
    ]
   },
   {
+   "name": "loot",
+   "repo": "https://github.com/KingProtea99/module-loot",
+   "author": "KingProtea99",
+   "title": "Loot",
+   "summary": "Weighted loot tables with guaranteed drops and bad-luck protection",
+   "category": "world",
+   "features": [
+    "Drop tables written as text, no code",
+    "Guaranteed and rare drops",
+    "A rare drop within N rolls",
+    "Tables inside tables",
+    "\"You got\" list that fades out"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "inventory",
+    "quest"
+   ],
+   "text": {
+    "ko": {
+     "summary": "확정 드롭과 천장(불운 방지)을 갖춘 가중치 드롭 테이블",
+     "features": [
+      "코드 없이 글로 쓰는 드롭 테이블",
+      "확정 드롭과 희귀 드롭",
+      "N번 안에 반드시 나오는 희귀 아이템",
+      "테이블 안의 테이블",
+      "서서히 사라지는 획득 목록"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "drops",
+    "items",
+    "random",
+    "chest"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-loot/actions/runs/52561250041",
+    "date": "2026-12-29"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "6e554731d1b9980f35d3e9468dd9901ea1739be1",
+     "engine": "0.9.74",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "matchflow",
    "repo": "https://github.com/KingProtea99/module-matchflow",
    "author": "KingProtea99",
@@ -1029,6 +1266,74 @@
        "version": "0.1"
       }
      ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "mechanisms",
+   "repo": "https://github.com/KingProtea99/module-mechanisms",
+   "author": "KingProtea99",
+   "title": "Mechanisms",
+   "summary": "Levers, buttons, pressure plates, keys and doors that work together",
+   "category": "world",
+   "features": [
+    "Levers, buttons and pressure plates",
+    "Doors that wait for several switches",
+    "Switches in the right order",
+    "Keys for a player or the whole team",
+    "Automatic doors that never close on you"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "objects"
+   ],
+   "text": {
+    "ko": {
+     "summary": "레버, 버튼, 발판, 열쇠와 문을 이어 만드는 퍼즐",
+     "features": [
+      "레버, 버튼, 발판",
+      "스위치 여러 개로 열리는 문",
+      "순서대로 눌러야 하는 스위치",
+      "개인 열쇠와 팀 공용 열쇠",
+      "사람이 있으면 닫히지 않는 자동문"
+     ]
+    }
+   },
+   "tags": [
+    "puzzle",
+    "door",
+    "lever",
+    "key",
+    "switch",
+    "button",
+    "level"
+   ],
+   "icon": "map",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-mechanisms/actions/runs/52561252573",
+    "date": "2026-12-29"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "a46398ba37bf711487efa7a67ec1511f43e56989",
+     "engine": "0.9.74",
+     "requires": [],
      "docs": {
       "en": "docs/index.md"
      },
@@ -1891,6 +2196,79 @@
    ]
   },
   {
+   "name": "upgrades",
+   "repo": "https://github.com/KingProtea99/module-upgrades",
+   "author": "KingProtea99",
+   "title": "Upgrades",
+   "summary": "Pick one of three upgrades between rounds, for roguelikes and wave games",
+   "category": "characters",
+   "features": [
+    "Upgrades written as text, no code",
+    "Rarities, stacks and rerolls",
+    "Upgrades that need or exclude others",
+    "Speed, health and damage add up",
+    "Card screen with a time limit"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "effects",
+    "health",
+    "matchflow"
+   ],
+   "text": {
+    "ko": {
+     "summary": "라운드 사이에 셋 중 하나를 고르는 강화, 로그라이크와 웨이브 게임용",
+     "features": [
+      "코드 없이 글로 쓰는 강화",
+      "희귀도, 중첩, 다시 뽑기",
+      "선행 강화와 동시 보유 제한",
+      "속도, 체력, 피해량 합산",
+      "제한 시간이 있는 카드 화면"
+     ]
+    }
+   },
+   "tags": [
+    "roguelike",
+    "perks",
+    "rewards",
+    "rounds",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-upgrades/actions/runs/52561251598",
+    "date": "2026-12-29"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "092d22d2d6f0cb33bdc494546088f48feaf68921",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "vehicle",
    "repo": "https://github.com/KingProtea99/module-vehicle",
    "author": "KingProtea99",
@@ -1965,6 +2343,79 @@
       {
        "name": "physics",
        "version": "0.3"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "waves",
+   "repo": "https://github.com/KingProtea99/module-waves",
+   "author": "KingProtea99",
+   "title": "Enemy waves",
+   "summary": "Waves of enemies for co-op and survival: who comes, how many, when and where",
+   "category": "match",
+   "features": [
+    "Waves written as text, no code",
+    "More enemies for more players",
+    "A break or a time limit between waves",
+    "Endless rounds that get harder",
+    "Wave, enemies left and countdown HUD"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [
+    "matchflow",
+    "health",
+    "ai",
+    "objects"
+   ],
+   "text": {
+    "ko": {
+     "summary": "협동전과 생존전을 위한 적 웨이브: 누가, 얼마나, 언제, 어디서 나올지",
+     "features": [
+      "코드 없이 글로 쓰는 웨이브",
+      "인원이 많을수록 늘어나는 적",
+      "웨이브 사이 쉬는 시간과 제한 시간",
+      "갈수록 어려워지는 무한 반복",
+      "웨이브, 남은 적, 카운트다운 표시"
+     ]
+    }
+   },
+   "tags": [
+    "spawner",
+    "survival",
+    "horde",
+    "coop"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-waves/actions/runs/52561250772",
+    "date": "2026-12-29"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "501d8be913a2db48bcbabdad507ee7779b6cd5f8",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
       }
      ],
      "docs": {
