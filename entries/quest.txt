@@ -2,3 +2,4 @@
 name quest
 repo https://github.com/KingProtea99/module-quest
 author KingProtea99
+needs 0.2.0 0.9.74

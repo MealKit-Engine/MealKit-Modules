@@ -79,7 +79,12 @@ function el(tag, attrs, ...kids) {
 }
 
 function engineKey(v) { return v.split(".").map(Number); }
-function cmpEngine(a, b) { const x = engineKey(a), y = engineKey(b); return x[0] - y[0] || x[1] - y[1]; }
+function cmpEngine(a, b) { const x = engineKey(a), y = engineKey(b); return x[0] - y[0] || x[1] - y[1] || (x[2] || 0) - (y[2] || 0); }
+// A version listed with 0.9 is for every 0.9 engine, one with 0.9.74 for 0.9 engines from 0.9.74 on. The filter 0.9 finds both
+function runsOn(needs, engine) {
+  const n = engineKey(needs), e = engineKey(engine);
+  return n[0] === e[0] && n[1] === e[1] && (e.length < 3 || (n[2] || 0) <= e[2]);
+}
 function engines(m) { return [...new Set(m.versions.map(v => v.engine))]; }
 
 // Module icon keywords (MealKit-Contract docs/CONTRACT.md "Module icons"): icon, else the first tag that is one, else the name. Pictures: icons.svg
@@ -194,7 +199,7 @@ function renderList(params) {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     const hits = index.modules.filter(m => {
       const text = [m.name, m.title, m.summary, ...(m.features || []), summaryOf(m), ...featuresOf(m), m.author, ...m.tags].join(" ").toLowerCase();
-      return words.every(w => text.includes(w)) && (!state.tag || m.tags.includes(state.tag)) && (!state.engine || engines(m).includes(state.engine));
+      return words.every(w => text.includes(w)) && (!state.tag || m.tags.includes(state.tag)) && (!state.engine || engines(m).some(v => runsOn(v, state.engine)));
     });
     count.textContent = hits.length ? t.count(hits.length, index.modules.length) : t.none;
     hits.sort((a, b) => Boolean(b.complete) - Boolean(a.complete));  // a complete page first; the rest stays by name

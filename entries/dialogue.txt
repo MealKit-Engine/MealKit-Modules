@@ -2,3 +2,4 @@
 name dialogue
 repo https://github.com/KingProtea99/module-dialogue
 author KingProtea99
+needs 0.4.0 0.9.74
