@@ -122,26 +122,29 @@
    "repo": "https://github.com/KingProtea99/module-camrig",
    "author": "KingProtea99",
    "title": "Camera rigs",
-   "summary": "Orbit and zoom camera, and a 2D side-view follow camera",
+   "summary": "Orbit and zoom camera, a 2D side-view follow camera, and cutscenes played by rules",
    "category": "characters",
    "features": [
     "Orbit around a character",
     "Zoom",
-    "2D side-view follow"
+    "2D side-view follow",
+    "Cutscenes played by flow rows"
    ],
    "contents": [
-    "demo"
+    "demo",
+    "system"
    ],
    "cover": "media/cover.png",
    "clip": "media/demo.webp",
    "with": [],
    "text": {
     "ko": {
-     "summary": "캐릭터 주위를 도는 카메라와 2D 횡스크롤 카메라",
+     "summary": "캐릭터 주위를 도는 카메라, 2D 횡스크롤 카메라, 규칙으로 재생하는 컷신",
      "features": [
       "캐릭터 주위 회전",
       "확대와 축소",
-      "2D 옆모습 따라가기"
+      "2D 옆모습 따라가기",
+      "흐름 표로 컷신 재생"
      ]
     }
    },
@@ -152,14 +155,42 @@
    ],
    "icon": "camera",
    "license": "MIT",
-   "complete": true,
-   "tested": {
-    "engine": "0.9.73",
-    "run": "https://github.com/KingProtea99/module-camrig/actions/runs/52363930994",
-    "date": "2026-12-28"
-   },
-   "latest": "0.3.2",
+   "complete": false,
+   "tested": {},
+   "latest": "0.4.0",
    "versions": [
+    {
+     "version": "0.4.0",
+     "tag": "v0.4.0",
+     "commit": "c0f2dc94ba080e2a1fc5e4a40697ced6497c4408",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.1"
+      },
+      {
+       "name": "sim",
+       "version": "0.1"
+      },
+      {
+       "name": "camera",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "render",
+       "version": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.2",
      "tag": "v0.3.2",
@@ -1203,14 +1234,34 @@
    ],
    "icon": "game",
    "license": "MIT",
-   "complete": true,
+   "complete": false,
    "tested": {
-    "engine": "0.9.55",
-    "run": "https://github.com/KingProtea99/module-matchflow/actions/runs/51944401000",
-    "date": "2026-12-26"
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-matchflow/actions/runs/53006238671",
+    "date": "2026-12-31"
    },
-   "latest": "0.3.1",
+   "latest": "0.3.2",
    "versions": [
+    {
+     "version": "0.3.2",
+     "tag": "v0.3.2",
+     "commit": "5fefff8e98c5bc78a8c2d84388a02d805fe9da68",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.3.1",
      "tag": "v0.3.1",
