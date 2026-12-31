@@ -163,7 +163,7 @@
      "version": "0.4.0",
      "tag": "v0.4.0",
      "commit": "c0f2dc94ba080e2a1fc5e4a40697ced6497c4408",
-     "engine": "0.9",
+     "engine": "0.9.74",
      "requires": [
       {
        "name": "asset",
@@ -1246,7 +1246,7 @@
      "version": "0.3.2",
      "tag": "v0.3.2",
      "commit": "5fefff8e98c5bc78a8c2d84388a02d805fe9da68",
-     "engine": "0.9",
+     "engine": "0.9.74",
      "requires": [
       {
        "name": "sim",
