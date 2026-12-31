@@ -572,11 +572,31 @@
    "complete": true,
    "tested": {
     "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/52548167715",
-    "date": "2026-12-29"
+    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/52862692032",
+    "date": "2026-12-30"
    },
-   "latest": "0.6.1",
+   "latest": "0.6.2",
    "versions": [
+    {
+     "version": "0.6.2",
+     "tag": "v0.6.2",
+     "commit": "853292ed25d10ec75ea5e2ff69f575e4b1d9044b",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.6.1",
      "tag": "v0.6.1",
