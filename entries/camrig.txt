@@ -2,3 +2,4 @@
 name camrig
 repo https://github.com/KingProtea99/module-camrig
 author KingProtea99
+needs 0.4.0 0.9.74
