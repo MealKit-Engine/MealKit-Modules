@@ -89,6 +89,73 @@
    ]
   },
   {
+   "name": "affinity",
+   "repo": "https://github.com/KingProtea99/module-affinity",
+   "author": "KingProtea99",
+   "title": "Character Bonds",
+   "summary": "Affinity with characters: talk, give gifts and reach new ranks",
+   "category": "characters",
+   "features": [
+    "Characters written as text, no code",
+    "Liked and disliked gifts",
+    "Ranks with rewards through events",
+    "Daily limits"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "캐릭터 호감도: 대화하고 선물해 새 단계에 도달",
+     "features": [
+      "코드 없이 글로 쓰는 캐릭터",
+      "좋아하는 선물과 싫어하는 선물",
+      "이벤트로 보상 주는 호감 단계",
+      "하루 횟수 제한"
+     ]
+    }
+   },
+   "tags": [
+    "anime",
+    "affinity",
+    "gifts",
+    "visual-novel",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-affinity/actions/runs/53137875751",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "57393948269fd0fd638389d771d24f904164058b",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "ai",
    "repo": "https://github.com/KingProtea99/module-ai",
    "author": "KingProtea99",
@@ -1245,6 +1312,73 @@
    ]
   },
   {
+   "name": "emotes",
+   "repo": "https://github.com/KingProtea99/module-emotes",
+   "author": "KingProtea99",
+   "title": "Emotes",
+   "summary": "Emotes and stickers: a wheel of gestures and speech bubbles everyone sees",
+   "category": "characters",
+   "features": [
+    "Emotes written as text, no code",
+    "Sticker bubbles over characters",
+    "Cooldowns and unlockable emotes",
+    "Ready-made emote wheel"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "감정 표현과 스티커: 모두에게 보이는 제스처와 말풍선",
+     "features": [
+      "코드 없이 글로 쓰는 감정 표현",
+      "캐릭터 위 스티커 말풍선",
+      "재사용 대기와 해금",
+      "바로 쓰는 선택 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "social",
+    "anime",
+    "emote",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-emotes/actions/runs/53137868408",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "b867931e625c97c7c785339758ce91050eecd8df",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "health",
    "repo": "https://github.com/KingProtea99/module-health",
    "author": "KingProtea99",
@@ -2070,6 +2204,73 @@
    ]
   },
   {
+   "name": "outfits",
+   "repo": "https://github.com/KingProtea99/module-outfits",
+   "author": "KingProtea99",
+   "title": "Outfits",
+   "summary": "Costumes by slot with colours, unlocks and saved looks",
+   "category": "characters",
+   "features": [
+    "Outfits written as text, no code",
+    "Slots and colour variants",
+    "Unlocks kept between matches",
+    "Saved looks"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "슬롯별 의상, 색상, 해금, 저장한 코디",
+     "features": [
+      "코드 없이 글로 쓰는 의상",
+      "부위 슬롯과 색상",
+      "매치를 넘어 남는 해금",
+      "코디 저장"
+     ]
+    }
+   },
+   "tags": [
+    "anime",
+    "costume",
+    "wardrobe",
+    "multiplayer",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-outfits/actions/runs/53137871873",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "e1d0201b50aeee28c5e6c1300452cf2e7a5877ee",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "procgen",
    "repo": "https://github.com/KingProtea99/module-procgen",
    "author": "KingProtea99",
@@ -2307,6 +2508,73 @@
      "tag": "v0.1.0",
      "commit": "1ec0599d6a557bb178093a367505dc23fd8ea9a9",
      "engine": "0.9",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "scoreboard",
+   "repo": "https://github.com/KingProtea99/module-scoreboard",
+   "author": "KingProtea99",
+   "title": "Scoreboard",
+   "summary": "Points, combos, ranking and end-of-match awards for every player",
+   "category": "match",
+   "features": [
+    "Stats and awards written as text",
+    "Combo multiplier",
+    "Ranking with ties",
+    "Results screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "점수, 콤보, 순위, 매치 종료 시상",
+     "features": [
+      "글로 쓰는 항목과 상",
+      "콤보 배율",
+      "동점 처리 순위",
+      "결과 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "score",
+    "results",
+    "mvp",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-scoreboard/actions/runs/53137879165",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "ed7ca7752e4ab7f357fc441056f328d44740acfd",
+     "engine": "0.9.74",
      "requires": [
       {
        "name": "sim",
@@ -2898,6 +3166,73 @@
    ]
   },
   {
+   "name": "turns",
+   "repo": "https://github.com/KingProtea99/module-turns",
+   "author": "KingProtea99",
+   "title": "Turn Order",
+   "summary": "Whose turn it is: seat or speed order, a time limit, skips and extra turns",
+   "category": "match",
+   "features": [
+    "Seat order or speed order",
+    "Time limit per turn",
+    "Skip, extra turn and reverse",
+    "Turn order bar"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "누구 차례인지: 자리 또는 속도 순서, 제한 시간, 건너뛰기와 추가 턴",
+     "features": [
+      "자리 순서 또는 속도 순서",
+      "턴 제한 시간",
+      "건너뛰기, 추가 턴, 방향 뒤집기",
+      "순서 표시 막대"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "turn-based",
+    "board",
+    "card",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-turns/actions/runs/53137883023",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "6dd0451aa2d8f7d5712ee7234b067bf47b3d5c61",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "upgrades",
    "repo": "https://github.com/KingProtea99/module-upgrades",
    "author": "KingProtea99",
@@ -3045,6 +3380,73 @@
       {
        "name": "physics",
        "version": "0.3"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "voting",
+   "repo": "https://github.com/KingProtea99/module-voting",
+   "author": "KingProtea99",
+   "title": "Voting",
+   "summary": "Votes between players: pick the map or mode, or check who is ready",
+   "category": "match",
+   "features": [
+    "Ballots written as text, no code",
+    "Time limit and changing your vote",
+    "Ties broken the same on every machine",
+    "Vote screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "플레이어 투표: 맵이나 모드 고르기, 준비 확인",
+     "features": [
+      "코드 없이 글로 쓰는 투표",
+      "제한 시간과 표 바꾸기",
+      "모든 기기에서 같은 동점 처리",
+      "투표 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "lobby",
+    "poll",
+    "ready",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-voting/actions/runs/53137886795",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "4cff27d11cef6a7757efb55687798bc732d56bea",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
       }
      ],
      "docs": {
