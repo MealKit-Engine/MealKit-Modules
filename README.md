@@ -1,6 +1,6 @@
 # MealKit-Modules
 
-The list of source modules for [MealKit](https://github.com/MealKit-Engine/MealKit) games. Every module is listed the same way; there are no official modules.
+The list of source modules for [MealKit Engine](https://github.com/MealKit-Engine/MealKit) games. Every module is listed the same way; there are no official modules.
 
 > **Beta (v0.x).** MealKit is under active development: APIs and file formats may change between versions, and projects are moved forward with the upgrade tool. Feedback and bug reports are welcome.
 
