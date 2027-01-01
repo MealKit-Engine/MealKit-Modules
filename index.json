@@ -931,13 +931,29 @@
    "icon": "ui",
    "license": "MIT",
    "complete": true,
-   "tested": {
-    "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/53128751209",
-    "date": "2027-01-01"
-   },
-   "latest": "0.7.0",
+   "tested": {},
+   "latest": "0.7.1",
    "versions": [
+    {
+     "version": "0.7.1",
+     "tag": "v0.7.1",
+     "commit": "be2966780b520d23e53fd396ab39ab0cd98c5ea8",
+     "engine": "0.9.104",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.7.0",
      "tag": "v0.7.0",
