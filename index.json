@@ -900,8 +900,8 @@
    "category": "interface",
    "features": [
     "Choices, flags and events",
-    "Started from game data, no code",
-    "Typewriter text",
+    "Portraits with faces and poses",
+    "Log and skip",
     "Ready-made dialogue box"
    ],
    "contents": [
@@ -917,8 +917,8 @@
      "summary": "텍스트 스크립트로 쓰는 분기 대화와 대화 상자",
      "features": [
       "선택지, 플래그, 이벤트",
-      "코드 없이 게임 데이터로 시작",
-      "한 글자씩 나오는 텍스트",
+      "표정과 포즈가 있는 캐릭터 그림",
+      "지난 대화 기록과 건너뛰기",
       "바로 쓰는 대화 상자"
      ]
     }
@@ -932,12 +932,32 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/52862692032",
-    "date": "2026-12-30"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/53128751209",
+    "date": "2027-01-01"
    },
-   "latest": "0.6.2",
+   "latest": "0.7.0",
    "versions": [
+    {
+     "version": "0.7.0",
+     "tag": "v0.7.0",
+     "commit": "40b74c8d39c494ef0100e1476b3686cfb0a21cf7",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.6.2",
      "tag": "v0.6.2",
@@ -1790,7 +1810,11 @@
    "icon": "health",
    "license": "MIT",
    "complete": false,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-meters/actions/runs/53082880736",
+    "date": "2027-01-01"
+   },
    "latest": "0.1.1",
    "versions": [
     {
