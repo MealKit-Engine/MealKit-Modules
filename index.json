@@ -2,6 +2,76 @@
  "format": 1,
  "modules": [
   {
+   "name": "achievements",
+   "repo": "https://github.com/KingProtea99/module-achievements",
+   "author": "KingProtea99",
+   "title": "Achievements",
+   "summary": "Achievements with counters, tiers and hidden ones, kept between matches",
+   "category": "match",
+   "features": [
+    "Achievements written as text, no code",
+    "Tiers that share one counter",
+    "Hidden achievements",
+    "Saved between matches",
+    "Ready-made list and unlock message"
+   ],
+   "contents": [
+    "ui",
+    "system"
+   ],
+   "cover": "",
+   "clip": "",
+   "with": [
+    "quest"
+   ],
+   "text": {
+    "ko": {
+     "summary": "카운터, 단계, 숨김을 갖추고 매치가 끝나도 남는 업적",
+     "features": [
+      "코드 없이 글로 쓰는 업적",
+      "카운터 하나를 나눠 쓰는 단계",
+      "숨겨진 업적",
+      "매치가 끝나도 남는 기록",
+      "바로 쓰는 목록과 달성 알림"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "trophy",
+    "unlock",
+    "progress",
+    "ui"
+   ],
+   "icon": "save",
+   "license": "MIT",
+   "complete": false,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-achievements/actions/runs/53078632126",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "9389bd35478cf2a53bd7fa170ec1aeee273c0243",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "ai",
    "repo": "https://github.com/KingProtea99/module-ai",
    "author": "KingProtea99",
@@ -122,7 +192,7 @@
    "repo": "https://github.com/KingProtea99/module-camrig",
    "author": "KingProtea99",
    "title": "Camera rigs",
-   "summary": "Orbit and zoom camera, a 2D side-view follow camera, and cutscenes played by rules",
+   "summary": "Orbit and zoom camera, 2D side-view follow camera, cutscenes played by rules",
    "category": "characters",
    "features": [
     "Orbit around a character",
@@ -156,9 +226,77 @@
    "icon": "camera",
    "license": "MIT",
    "complete": false,
-   "tested": {},
-   "latest": "0.4.0",
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-camrig/actions/runs/53037719030",
+    "date": "2026-12-31"
+   },
+   "latest": "0.4.2",
    "versions": [
+    {
+     "version": "0.4.2",
+     "tag": "v0.4.2",
+     "commit": "03ed4dfc7ff9b065fa17762b0c71f76f8dd22c9d",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.1"
+      },
+      {
+       "name": "sim",
+       "version": "0.1"
+      },
+      {
+       "name": "camera",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "render",
+       "version": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.4.1",
+     "tag": "v0.4.1",
+     "commit": "3cae3238b90e97c94cb5815236c2cd86372cdf7e",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.1"
+      },
+      {
+       "name": "sim",
+       "version": "0.1"
+      },
+      {
+       "name": "camera",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "render",
+       "version": "0.4"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.4.0",
      "tag": "v0.4.0",
@@ -554,6 +692,147 @@
      "commit": "c1fc3a1f3591e035d3dd488267f6667f8843a9a4",
      "engine": "0.5",
      "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "crafting",
+   "repo": "https://github.com/KingProtea99/module-crafting",
+   "author": "KingProtea99",
+   "title": "Crafting",
+   "summary": "Recipes written as text: gather materials, craft over time, cancel for a refund",
+   "category": "world",
+   "features": [
+    "Recipes written as text, no code",
+    "Crafting takes time and queues up",
+    "Cancel and get materials back",
+    "Ready-made crafting screen"
+   ],
+   "contents": [
+    "ui",
+    "system"
+   ],
+   "cover": "",
+   "clip": "",
+   "with": [
+    "inventory",
+    "loot",
+    "shop"
+   ],
+   "text": {
+    "ko": {
+     "summary": "글로 쓰는 조합법: 재료를 모으고, 시간을 들여 만들고, 취소하면 돌려받기",
+     "features": [
+      "코드 없이 글로 쓰는 조합법",
+      "시간이 걸리고 줄 서는 제작",
+      "취소하면 재료 돌려받기",
+      "바로 쓰는 제작 화면"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "recipe",
+    "materials",
+    "survival",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": false,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-crafting/actions/runs/53078628808",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "d824356bfc55803b2a3fb5b3f5c73936d41b7122",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "daynight",
+   "repo": "https://github.com/KingProtea99/module-daynight",
+   "author": "KingProtea99",
+   "title": "Day and Night",
+   "summary": "A game clock with dawn, dusk and timed events, and where the sun should be",
+   "category": "world",
+   "features": [
+    "Day length and start time as settings",
+    "Dawn, day, dusk and night events",
+    "Timed events written as text",
+    "Sun angle and daylight for the sky",
+    "Ready-made clock"
+   ],
+   "contents": [
+    "ui",
+    "system"
+   ],
+   "cover": "",
+   "clip": "",
+   "with": [
+    "waves",
+    "objects"
+   ],
+   "text": {
+    "ko": {
+     "summary": "새벽, 황혼, 정해진 시각 이벤트가 있는 게임 시계와 해의 위치",
+     "features": [
+      "하루 길이와 시작 시각 설정",
+      "새벽, 낮, 황혼, 밤 이벤트",
+      "글로 쓰는 시각 이벤트",
+      "하늘에 쓸 해 각도와 밝기",
+      "바로 쓰는 시계"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "time",
+    "clock",
+    "schedule",
+    "sun"
+   ],
+   "icon": "timer",
+   "license": "MIT",
+   "complete": false,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-daynight/actions/runs/53078635143",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "81ca4e118aa9a037a8539ae793677e2f8c248ac8",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
      "docs": {
       "en": "docs/index.md"
      },
@@ -1413,6 +1692,78 @@
    ]
   },
   {
+   "name": "meters",
+   "repo": "https://github.com/KingProtea99/module-meters",
+   "author": "KingProtea99",
+   "title": "Meters",
+   "summary": "Stamina, hunger, mana and other bars that drain, refill and run out",
+   "category": "characters",
+   "features": [
+    "Meters written as text, no code",
+    "Drains or refills over time",
+    "Low, empty and full events",
+    "Slows movement when empty",
+    "Ready-made bars"
+   ],
+   "contents": [
+    "ui",
+    "system"
+   ],
+   "cover": "",
+   "clip": "",
+   "with": [
+    "health",
+    "effects"
+   ],
+   "text": {
+    "ko": {
+     "summary": "줄고 차오르고 바닥나는 스태미나, 허기, 마나 같은 게이지",
+     "features": [
+      "코드 없이 글로 쓰는 게이지",
+      "시간에 따라 줄거나 차오름",
+      "부족, 바닥, 가득 이벤트",
+      "바닥나면 느려짐",
+      "바로 쓰는 게이지 막대"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "stamina",
+    "hunger",
+    "mana",
+    "survival",
+    "ui"
+   ],
+   "icon": "health",
+   "license": "MIT",
+   "complete": false,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-meters/actions/runs/53078641195",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "1bbcef674ca05f88b8219de89ffb6082cd48852a",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "minimap",
    "repo": "https://github.com/KingProtea99/module-minimap",
    "author": "KingProtea99",
@@ -1684,6 +2035,79 @@
      "commit": "c335f358335ed7b8e9f534d4db895ac9bfab37d9",
      "engine": "0.9",
      "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "progression",
+   "repo": "https://github.com/KingProtea99/module-progression",
+   "author": "KingProtea99",
+   "title": "Levels and Skills",
+   "summary": "Experience, levels and a skill list you spend points on, written as text",
+   "category": "characters",
+   "features": [
+    "Skills written as text, no code",
+    "Level curve as settings",
+    "Skills need levels and other skills",
+    "Saved between matches",
+    "Ready-made skill screen"
+   ],
+   "contents": [
+    "ui",
+    "system"
+   ],
+   "cover": "",
+   "clip": "",
+   "with": [
+    "stats",
+    "health",
+    "quest"
+   ],
+   "text": {
+    "ko": {
+     "summary": "경험치, 레벨, 점수를 써서 배우는 기술 목록",
+     "features": [
+      "코드 없이 글로 쓰는 기술",
+      "설정으로 정하는 레벨 곡선",
+      "레벨과 선행 기술 조건",
+      "매치가 끝나도 남는 성장",
+      "바로 쓰는 기술 화면"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "xp",
+    "experience",
+    "rpg",
+    "unlock",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": false,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-progression/actions/runs/53078638091",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "540655317aef5ab63d7f43f34a9cecc70fdafa58",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
      "docs": {
       "en": "docs/index.md"
      },
@@ -2102,6 +2526,75 @@
       },
       {
        "name": "session",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "shop",
+   "repo": "https://github.com/KingProtea99/module-shop",
+   "author": "KingProtea99",
+   "title": "Shop",
+   "summary": "Money, prices and limited stock: buy and sell from a list written as text",
+   "category": "world",
+   "features": [
+    "Offers written as text, no code",
+    "Up to 4 currencies",
+    "Limited stock and selling back",
+    "Ready-made shop screen"
+   ],
+   "contents": [
+    "ui",
+    "system"
+   ],
+   "cover": "",
+   "clip": "",
+   "with": [
+    "inventory",
+    "loot"
+   ],
+   "text": {
+    "ko": {
+     "summary": "돈, 가격, 한정 수량: 글로 쓴 목록에서 사고파는 상점",
+     "features": [
+      "코드 없이 글로 쓰는 상품",
+      "화폐 4종까지",
+      "한정 수량과 되팔기",
+      "바로 쓰는 상점 화면"
+     ]
+    }
+   },
+   "tags": [
+    "gameplay",
+    "economy",
+    "store",
+    "currency",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": false,
+   "tested": {
+    "engine": "0.9.74",
+    "run": "https://github.com/KingProtea99/module-shop/actions/runs/53078625766",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "91ccfd794e2654577f787f23a826fa8fc25a2871",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
        "version": "0.1"
       }
      ],
