@@ -130,13 +130,25 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {
-    "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-affinity/actions/runs/53137875751",
-    "date": "2027-01-01"
-   },
-   "latest": "0.1.0",
+   "tested": {},
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "d4849ef0bae02a37e042ecc2c6c05fae8fd7ddf1",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -1353,13 +1365,25 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {
-    "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-emotes/actions/runs/53137868408",
-    "date": "2027-01-01"
-   },
-   "latest": "0.1.0",
+   "tested": {},
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "da5c9aa6084f82cc9b6bc17625e900c90fa0b47f",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -2247,11 +2271,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-outfits/actions/runs/53137871873",
+    "run": "https://github.com/KingProtea99/module-outfits/actions/runs/53148251372",
     "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "f49d8a1c660bd8ec9ca6c800d0779dc077f5b2f6",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -2565,11 +2605,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-scoreboard/actions/runs/53137879165",
+    "run": "https://github.com/KingProtea99/module-scoreboard/actions/runs/53148264966",
     "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "c7dcfa1bf0cbe9968cbdfe489fe158b494d0c3b9",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -3209,11 +3265,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-turns/actions/runs/53137883023",
+    "run": "https://github.com/KingProtea99/module-turns/actions/runs/53148271889",
     "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "35804e86b21aafdec3a014be31116adc99fa5373",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -3433,11 +3505,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-voting/actions/runs/53137886795",
+    "run": "https://github.com/KingProtea99/module-voting/actions/runs/53148279146",
     "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "a66dae0e8f47ec82a4ef025fbc09696b628bcbcd",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
