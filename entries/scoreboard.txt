@@ -1,0 +1,4 @@
+@format module-entry 1
+name scoreboard
+repo https://github.com/KingProtea99/module-scoreboard
+author KingProtea99
