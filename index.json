@@ -130,7 +130,11 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-affinity/actions/runs/53148257688",
+    "date": "2027-01-01"
+   },
    "latest": "0.1.1",
    "versions": [
     {
@@ -840,14 +844,26 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "complete": false,
-   "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-crafting/actions/runs/53082859060",
-    "date": "2027-01-01"
-   },
-   "latest": "0.1.1",
+   "complete": true,
+   "tested": {},
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "9b5a5f295d69aea463ccf717677df1e05e54d9a3",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -1365,7 +1381,11 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-emotes/actions/runs/53148244623",
+    "date": "2027-01-01"
+   },
    "latest": "0.1.1",
    "versions": [
     {
@@ -1703,12 +1723,23 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-loot/actions/runs/52561250041",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-loot/actions/runs/53151844006",
+    "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "fa97eedab131ad5a5dea460ab9ae3585bc3fb0b9",
+     "engine": "0.9.74",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -2435,14 +2466,30 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "complete": false,
+   "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-progression/actions/runs/53082875170",
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-progression/actions/runs/53151815249",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "4d272935af6ef5d0b155fddbfc94cf1033dacf2f",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -2521,12 +2568,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-quest/actions/runs/52523294571",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-quest/actions/runs/53151836494",
+    "date": "2027-01-01"
    },
-   "latest": "0.2.0",
+   "latest": "0.2.1",
    "versions": [
+    {
+     "version": "0.2.1",
+     "tag": "v0.2.1",
+     "commit": "c5d5eba86b25df00c6d25d1a61313db2e3a9ffd4",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.0",
      "tag": "v0.2.0",
@@ -3025,14 +3088,30 @@
    ],
    "icon": "gameplay",
    "license": "MIT",
-   "complete": false,
+   "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-shop/actions/runs/53082853193",
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-shop/actions/runs/53151828571",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "97d9be61b45dc8bc6b8b521beae71f2443603b0a",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
