@@ -3,7 +3,7 @@
  "modules": [
   {
    "name": "achievements",
-   "repo": "https://github.com/KingProtea99/module-achievements",
+   "repo": "https://github.com/MealKit-Engine/module-achievements",
    "author": "KingProtea99",
    "title": "Achievements",
    "summary": "Achievements with counters, tiers and hidden ones, kept between matches",
@@ -106,7 +106,7 @@
   },
   {
    "name": "affinity",
-   "repo": "https://github.com/KingProtea99/module-affinity",
+   "repo": "https://github.com/MealKit-Engine/module-affinity",
    "author": "KingProtea99",
    "title": "Character Bonds",
    "summary": "Affinity with characters: talk, give gifts and reach new ranks",
@@ -205,7 +205,7 @@
   },
   {
    "name": "ai",
-   "repo": "https://github.com/KingProtea99/module-ai",
+   "repo": "https://github.com/MealKit-Engine/module-ai",
    "author": "KingProtea99",
    "title": "Game AI",
    "summary": "Decisions, sight, hearing and pathfinding for AI characters",
@@ -321,7 +321,7 @@
   },
   {
    "name": "board",
-   "repo": "https://github.com/KingProtea99/module-board",
+   "repo": "https://github.com/MealKit-Engine/module-board",
    "author": "KingProtea99",
    "title": "Dice Board",
    "summary": "A dice board game: take turns, roll and move along squares written as text",
@@ -389,7 +389,7 @@
   },
   {
    "name": "bracket",
-   "repo": "https://github.com/KingProtea99/module-bracket",
+   "repo": "https://github.com/MealKit-Engine/module-bracket",
    "author": "KingProtea99",
    "title": "Tournament Bracket",
    "summary": "A knockout tournament: random draw, byes, one match at a time, a champion",
@@ -457,7 +457,7 @@
   },
   {
    "name": "camrig",
-   "repo": "https://github.com/KingProtea99/module-camrig",
+   "repo": "https://github.com/MealKit-Engine/module-camrig",
    "author": "KingProtea99",
    "title": "Camera rigs",
    "summary": "Orbit and zoom camera, 2D side-view follow camera, cutscenes played by rules",
@@ -721,7 +721,7 @@
   },
   {
    "name": "cards",
-   "repo": "https://github.com/KingProtea99/module-cards",
+   "repo": "https://github.com/MealKit-Engine/module-cards",
    "author": "KingProtea99",
    "title": "Card Deck",
    "summary": "A shared card deck: shuffle, deal hands, draw, play and take from a player",
@@ -788,7 +788,7 @@
   },
   {
    "name": "checkpoint",
-   "repo": "https://github.com/KingProtea99/module-checkpoint",
+   "repo": "https://github.com/MealKit-Engine/module-checkpoint",
    "author": "KingProtea99",
    "title": "Checkpoints",
    "summary": "Respawn points reached in order, and the way back to them after a fall",
@@ -878,7 +878,7 @@
   },
   {
    "name": "combo",
-   "repo": "https://github.com/KingProtea99/module-combo",
+   "repo": "https://github.com/MealKit-Engine/module-combo",
    "author": "KingProtea99",
    "title": "Combos",
    "summary": "Attack chains with input windows, cancels on hit and exact hit timing",
@@ -982,7 +982,7 @@
   },
   {
    "name": "cooldown",
-   "repo": "https://github.com/KingProtea99/module-cooldown",
+   "repo": "https://github.com/MealKit-Engine/module-cooldown",
    "author": "KingProtea99",
    "title": "Cooldowns",
    "summary": "Cooldowns for skills and actions, with a fill bar",
@@ -1084,7 +1084,7 @@
   },
   {
    "name": "crafting",
-   "repo": "https://github.com/KingProtea99/module-crafting",
+   "repo": "https://github.com/MealKit-Engine/module-crafting",
    "author": "KingProtea99",
    "title": "Crafting",
    "summary": "Recipes written as text: gather materials, craft over time, cancel for a refund",
@@ -1203,7 +1203,7 @@
   },
   {
    "name": "daynight",
-   "repo": "https://github.com/KingProtea99/module-daynight",
+   "repo": "https://github.com/MealKit-Engine/module-daynight",
    "author": "KingProtea99",
    "title": "Day and Night",
    "summary": "A game clock with dawn, dusk and timed events, and where the sun should be",
@@ -1307,7 +1307,7 @@
   },
   {
    "name": "dialogue",
-   "repo": "https://github.com/KingProtea99/module-dialogue",
+   "repo": "https://github.com/MealKit-Engine/module-dialogue",
    "author": "KingProtea99",
    "title": "Dialogue",
    "summary": "Branching conversations written as text scripts, with a dialogue box",
@@ -1667,7 +1667,7 @@
   },
   {
    "name": "effects",
-   "repo": "https://github.com/KingProtea99/module-effects",
+   "repo": "https://github.com/MealKit-Engine/module-effects",
    "author": "KingProtea99",
    "title": "Effects",
    "summary": "Timed or permanent stat changes, such as poison, haste and stun",
@@ -1802,7 +1802,7 @@
   },
   {
    "name": "emotes",
-   "repo": "https://github.com/KingProtea99/module-emotes",
+   "repo": "https://github.com/MealKit-Engine/module-emotes",
    "author": "KingProtea99",
    "title": "Emotes",
    "summary": "Emotes and stickers: a wheel of gestures and speech bubbles everyone sees",
@@ -1901,7 +1901,7 @@
   },
   {
    "name": "health",
-   "repo": "https://github.com/KingProtea99/module-health",
+   "repo": "https://github.com/MealKit-Engine/module-health",
    "author": "KingProtea99",
    "title": "Health",
    "summary": "Hit points, damage, healing, death and respawn",
@@ -2005,7 +2005,7 @@
   },
   {
    "name": "hfsm",
-   "repo": "https://github.com/KingProtea99/module-hfsm",
+   "repo": "https://github.com/MealKit-Engine/module-hfsm",
    "author": "KingProtea99",
    "title": "Hierarchical State Machine",
    "summary": "Nested character states, drawn and edited as a graph",
@@ -2073,7 +2073,7 @@
   },
   {
    "name": "inventory",
-   "repo": "https://github.com/KingProtea99/module-inventory",
+   "repo": "https://github.com/MealKit-Engine/module-inventory",
    "author": "KingProtea99",
    "title": "Inventory",
    "summary": "Item slots with stacking, moving and an item table",
@@ -2154,7 +2154,7 @@
   },
   {
    "name": "loot",
-   "repo": "https://github.com/KingProtea99/module-loot",
+   "repo": "https://github.com/MealKit-Engine/module-loot",
    "author": "KingProtea99",
    "title": "Loot",
    "summary": "Weighted loot tables with guaranteed drops and bad-luck protection",
@@ -2254,7 +2254,7 @@
   },
   {
    "name": "matchflow",
-   "repo": "https://github.com/KingProtea99/module-matchflow",
+   "repo": "https://github.com/MealKit-Engine/module-matchflow",
    "author": "KingProtea99",
    "title": "Match flow",
    "summary": "Match phases: waiting, countdown, rounds and results",
@@ -2400,7 +2400,7 @@
   },
   {
    "name": "mechanisms",
-   "repo": "https://github.com/KingProtea99/module-mechanisms",
+   "repo": "https://github.com/MealKit-Engine/module-mechanisms",
    "author": "KingProtea99",
    "title": "Mechanisms",
    "summary": "Levers, buttons, pressure plates, keys and doors that work together",
@@ -2479,7 +2479,7 @@
   },
   {
    "name": "meters",
-   "repo": "https://github.com/KingProtea99/module-meters",
+   "repo": "https://github.com/MealKit-Engine/module-meters",
    "author": "KingProtea99",
    "title": "Meters",
    "summary": "Stamina, hunger, mana and other bars that drain, refill and run out",
@@ -2568,7 +2568,7 @@
   },
   {
    "name": "minimap",
-   "repo": "https://github.com/KingProtea99/module-minimap",
+   "repo": "https://github.com/MealKit-Engine/module-minimap",
    "author": "KingProtea99",
    "title": "Minimap",
    "summary": "Round or square minimap with markers",
@@ -2647,7 +2647,7 @@
   },
   {
    "name": "objects",
-   "repo": "https://github.com/KingProtea99/module-objects",
+   "repo": "https://github.com/MealKit-Engine/module-objects",
    "author": "KingProtea99",
    "title": "Basic objects",
    "summary": "Trigger zones, moving platforms, timers and item spawns",
@@ -2770,7 +2770,7 @@
   },
   {
    "name": "outfits",
-   "repo": "https://github.com/KingProtea99/module-outfits",
+   "repo": "https://github.com/MealKit-Engine/module-outfits",
    "author": "KingProtea99",
    "title": "Outfits",
    "summary": "Costumes by slot with colours, unlocks and saved looks",
@@ -2869,7 +2869,7 @@
   },
   {
    "name": "procgen",
-   "repo": "https://github.com/KingProtea99/module-procgen",
+   "repo": "https://github.com/MealKit-Engine/module-procgen",
    "author": "KingProtea99",
    "title": "Procedural placement",
    "summary": "Places trees, rocks or items on a map from a seed",
@@ -2946,7 +2946,7 @@
   },
   {
    "name": "progression",
-   "repo": "https://github.com/KingProtea99/module-progression",
+   "repo": "https://github.com/MealKit-Engine/module-progression",
    "author": "KingProtea99",
    "title": "Levels and Skills",
    "summary": "Experience, levels and a skill list you spend points on, written as text",
@@ -3068,7 +3068,7 @@
   },
   {
    "name": "quest",
-   "repo": "https://github.com/KingProtea99/module-quest",
+   "repo": "https://github.com/MealKit-Engine/module-quest",
    "author": "KingProtea99",
    "title": "Quests",
    "summary": "Quests with counted objectives, time limits and follow-up quests",
@@ -3184,7 +3184,7 @@
   },
   {
    "name": "quiz",
-   "repo": "https://github.com/KingProtea99/module-quiz",
+   "repo": "https://github.com/MealKit-Engine/module-quiz",
    "author": "KingProtea99",
    "title": "Quiz",
    "summary": "Timed questions written as text, with shuffled answers and speed points",
@@ -3252,7 +3252,7 @@
   },
   {
    "name": "rhythm",
-   "repo": "https://github.com/KingProtea99/module-rhythm",
+   "repo": "https://github.com/MealKit-Engine/module-rhythm",
    "author": "KingProtea99",
    "title": "Rhythm",
    "summary": "A rhythm minigame: notes in four lanes, timing judgments, combo and score",
@@ -3322,7 +3322,7 @@
   },
   {
    "name": "scoreboard",
-   "repo": "https://github.com/KingProtea99/module-scoreboard",
+   "repo": "https://github.com/MealKit-Engine/module-scoreboard",
    "author": "KingProtea99",
    "title": "Scoreboard",
    "summary": "Points, combos, ranking and end-of-match awards for every player",
@@ -3421,7 +3421,7 @@
   },
   {
    "name": "screens",
-   "repo": "https://github.com/KingProtea99/module-screens",
+   "repo": "https://github.com/MealKit-Engine/module-screens",
    "author": "KingProtea99",
    "title": "Screen flow",
    "summary": "Every screen around a match, from title to results",
@@ -3830,7 +3830,7 @@
   },
   {
    "name": "shop",
-   "repo": "https://github.com/KingProtea99/module-shop",
+   "repo": "https://github.com/MealKit-Engine/module-shop",
    "author": "KingProtea99",
    "title": "Shop",
    "summary": "Money, prices and limited stock: buy and sell from a list written as text",
@@ -3948,7 +3948,7 @@
   },
   {
    "name": "stats",
-   "repo": "https://github.com/KingProtea99/module-stats",
+   "repo": "https://github.com/MealKit-Engine/module-stats",
    "author": "KingProtea99",
    "title": "Stats",
    "summary": "Attributes with base values and modifiers",
@@ -4025,7 +4025,7 @@
   },
   {
    "name": "tags",
-   "repo": "https://github.com/KingProtea99/module-tags",
+   "repo": "https://github.com/MealKit-Engine/module-tags",
    "author": "KingProtea99",
    "title": "Gameplay tags",
    "summary": "Hierarchical tags for character states, such as State.Stunned",
@@ -4102,7 +4102,7 @@
   },
   {
    "name": "teams",
-   "repo": "https://github.com/KingProtea99/module-teams",
+   "repo": "https://github.com/MealKit-Engine/module-teams",
    "author": "KingProtea99",
    "title": "Teams",
    "summary": "Who is on which side, kept even, with team scores and a winner",
@@ -4169,7 +4169,7 @@
   },
   {
    "name": "turns",
-   "repo": "https://github.com/KingProtea99/module-turns",
+   "repo": "https://github.com/MealKit-Engine/module-turns",
    "author": "KingProtea99",
    "title": "Turn Order",
    "summary": "Whose turn it is: seat or speed order, a time limit, skips and extra turns",
@@ -4268,7 +4268,7 @@
   },
   {
    "name": "upgrades",
-   "repo": "https://github.com/KingProtea99/module-upgrades",
+   "repo": "https://github.com/MealKit-Engine/module-upgrades",
    "author": "KingProtea99",
    "title": "Upgrades",
    "summary": "Pick one of three upgrades between rounds, for roguelikes and wave games",
@@ -4357,7 +4357,7 @@
   },
   {
    "name": "vehicle",
-   "repo": "https://github.com/KingProtea99/module-vehicle",
+   "repo": "https://github.com/MealKit-Engine/module-vehicle",
    "author": "KingProtea99",
    "title": "Vehicles",
    "summary": "Drivable cars and motorbikes with suspension, tire grip, drifting and jumps",
@@ -4441,7 +4441,7 @@
   },
   {
    "name": "voting",
-   "repo": "https://github.com/KingProtea99/module-voting",
+   "repo": "https://github.com/MealKit-Engine/module-voting",
    "author": "KingProtea99",
    "title": "Voting",
    "summary": "Votes between players: pick the map or mode, or check who is ready",
@@ -4540,7 +4540,7 @@
   },
   {
    "name": "waves",
-   "repo": "https://github.com/KingProtea99/module-waves",
+   "repo": "https://github.com/MealKit-Engine/module-waves",
    "author": "KingProtea99",
    "title": "Enemy waves",
    "summary": "Waves of enemies for co-op and survival: who comes, how many, when and where",
