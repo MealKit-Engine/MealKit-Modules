@@ -3321,6 +3321,74 @@
    ]
   },
   {
+   "name": "roles",
+   "repo": "https://github.com/MealKit-Engine/module-roles",
+   "author": "KingProtea99",
+   "title": "Hidden Roles",
+   "summary": "Werewolf-style party game: secret roles, night picks and day votes",
+   "category": "match",
+   "features": [
+    "Roles written as text, no code",
+    "Attack, protect and look at night",
+    "Votes by day and a winning side",
+    "Screen that shows only what you know"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "비밀 역할, 밤의 선택, 낮의 투표가 있는 마피아식 파티 게임",
+     "features": [
+      "코드 없이 글로 쓰는 역할",
+      "밤의 공격·보호·조사",
+      "낮 투표와 승리 판정",
+      "내가 아는 것만 보이는 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "party",
+    "social",
+    "deduction",
+    "werewolf",
+    "vote"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.127",
+    "run": "https://github.com/MealKit-Engine/module-roles/actions/runs/53289674074",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "3f1a39b89e1b459f021504be844a748d834e8942",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "scoreboard",
    "repo": "https://github.com/MealKit-Engine/module-scoreboard",
    "author": "KingProtea99",
@@ -3458,14 +3526,46 @@
    ],
    "icon": "ui",
    "license": "MIT",
-   "complete": true,
-   "tested": {
-    "engine": "0.9.115",
-    "run": "https://github.com/MealKit-Engine/module-screens/actions/runs/53236499025",
-    "date": "2027-01-02"
-   },
-   "latest": "0.6.0",
+   "complete": false,
+   "tested": {},
+   "latest": "0.6.1",
    "versions": [
+    {
+     "version": "0.6.1",
+     "tag": "v0.6.1",
+     "commit": "c2473c6c7d387f1092cc088837d52229cf27bc75",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game",
+       "version": "0.2"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      },
+      {
+       "name": "loc",
+       "version": "0.2"
+      },
+      {
+       "name": "settings",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1.6"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.6.0",
      "tag": "v0.6.0",
