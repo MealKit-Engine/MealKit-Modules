@@ -1,0 +1,4 @@
+@format module-entry 1
+name roles
+repo https://github.com/MealKit-Engine/module-roles
+author KingProtea99
