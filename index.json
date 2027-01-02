@@ -1348,8 +1348,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {},
-   "latest": "0.8.2",
+   "latest": "0.8.3",
    "versions": [
+    {
+     "version": "0.8.3",
+     "tag": "v0.8.3",
+     "commit": "edf12abcdf282f9feb5eaf480ba3fa5df45df15a",
+     "engine": "0.9.122",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.8.2",
      "tag": "v0.8.2",
@@ -3216,6 +3236,76 @@
      "version": "0.1.0",
      "tag": "v0.1.0",
      "commit": "3423d70569d4fac0e48a6b487c3dd8a4db03db58",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "rhythm",
+   "repo": "https://github.com/KingProtea99/module-rhythm",
+   "author": "KingProtea99",
+   "title": "Rhythm",
+   "summary": "A rhythm minigame: notes in four lanes, timing judgments, combo and score",
+   "category": "match",
+   "features": [
+    "Charts written as text, no code",
+    "Perfect, good and miss timing",
+    "Combo and score",
+    "Lane screen",
+    "Chart window in the editor"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "네 줄로 내려오는 노트, 타이밍 판정, 콤보와 점수가 있는 리듬 게임",
+     "features": [
+      "코드 없이 글로 쓰는 채보",
+      "퍼펙트·굿·미스 판정",
+      "콤보와 점수",
+      "레인 화면",
+      "에디터의 채보 창"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "party",
+    "rhythm",
+    "music",
+    "minigame",
+    "score"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-rhythm/actions/runs/53261953806",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "58586a0cfbaffcda02fb6ababbd91ca77755d9df",
      "engine": "0.9.74",
      "requires": [
       {
