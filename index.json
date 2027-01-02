@@ -46,14 +46,30 @@
    ],
    "icon": "save",
    "license": "MIT",
-   "complete": false,
+   "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-achievements/actions/runs/53082863896",
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-achievements/actions/runs/53166874996",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "bd9fd6c815e71af86b81ad671395e686a5209467",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -132,11 +148,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-affinity/actions/runs/53148257688",
+    "run": "https://github.com/KingProtea99/module-affinity/actions/runs/53166888138",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "8af457a3e3827a550d25df0963bab453391d7260",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -601,12 +633,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-checkpoint/actions/runs/52561250660",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-checkpoint/actions/runs/53166901968",
+    "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "8d4a0e492da5b1940b151e4a25963c949fdf8b03",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -673,12 +721,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-combo/actions/runs/52561253701",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-combo/actions/runs/53166915947",
+    "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "55798056bf70d30407d6d4c3496a7cc33700ce59",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -845,9 +909,29 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
-   "latest": "0.1.2",
+   "tested": {
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-crafting/actions/runs/53166929531",
+    "date": "2027-01-01"
+   },
+   "latest": "0.1.3",
    "versions": [
+    {
+     "version": "0.1.3",
+     "tag": "v0.1.3",
+     "commit": "88193d3503698978c0e9d0ee051d842f269fb20c",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.2",
      "tag": "v0.1.2",
@@ -944,14 +1028,30 @@
    ],
    "icon": "timer",
    "license": "MIT",
-   "complete": false,
+   "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-daynight/actions/runs/53082869888",
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-daynight/actions/runs/53166943179",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "0a1431f951579e68fb931efacbedea840fa46c09",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -1026,9 +1126,73 @@
    "icon": "ui",
    "license": "MIT",
    "complete": true,
-   "tested": {},
-   "latest": "0.7.1",
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/53213558024",
+    "date": "2027-01-01"
+   },
+   "latest": "0.7.4",
    "versions": [
+    {
+     "version": "0.7.4",
+     "tag": "v0.7.4",
+     "commit": "872f62fb516a7e86ac1e58c6bd1699090fb7a227",
+     "engine": "0.9.104",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.7.3",
+     "tag": "v0.7.3",
+     "commit": "f4850624755c9a4dcd54f2fee9b3b8e5237a2b95",
+     "engine": "0.9.104",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.7.2",
+     "tag": "v0.7.2",
+     "commit": "c20263126e964b9c01b387f10f1d847de39b5691",
+     "engine": "0.9.104",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.7.1",
      "tag": "v0.7.1",
@@ -1383,11 +1547,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-emotes/actions/runs/53148244623",
+    "run": "https://github.com/KingProtea99/module-emotes/actions/runs/53166958256",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "32c78471fe6b24a1149f3b571b7701cd138186be",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -1684,10 +1864,10 @@
    "category": "world",
    "features": [
     "Drop tables written as text, no code",
-    "Guaranteed and rare drops",
-    "A rare drop within N rolls",
+    "Guaranteed drops, rare within N rolls",
     "Tables inside tables",
-    "\"You got\" list that fades out"
+    "\"You got\" list that fades out",
+    "Sliders with live drop chances"
    ],
    "contents": [
     "ui",
@@ -1705,10 +1885,10 @@
      "summary": "확정 드롭과 천장(불운 방지)을 갖춘 가중치 드롭 테이블",
      "features": [
       "코드 없이 글로 쓰는 드롭 테이블",
-      "확정 드롭과 희귀 드롭",
-      "N번 안에 반드시 나오는 희귀 아이템",
+      "확정 드롭과 희귀 천장",
       "테이블 안의 테이블",
-      "서서히 사라지는 획득 목록"
+      "서서히 사라지는 획득 목록",
+      "슬라이더로 보는 실시간 드롭 확률"
      ]
     }
    },
@@ -1722,13 +1902,31 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {
-    "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-loot/actions/runs/53151844006",
-    "date": "2027-01-01"
-   },
-   "latest": "0.1.1",
+   "tested": {},
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "42d856d9edde7832d3db2ec66a93612406f1c46e",
+     "engine": "0.9.74",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "c279e4234df1c78f6ecf024ddcffe964dda208f2",
+     "engine": "0.9.74",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -1948,12 +2146,23 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-mechanisms/actions/runs/52561252573",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-mechanisms/actions/runs/53166986738",
+    "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "88acf57941d53640d8cb496b186721daa64b7953",
+     "engine": "0.9.74",
+     "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -2302,11 +2511,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-outfits/actions/runs/53148251372",
+    "run": "https://github.com/KingProtea99/module-outfits/actions/runs/53166999886",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "bf89c31a781037078cb9ec12f77198fafb9b26ea",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -2469,11 +2694,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-progression/actions/runs/53151815249",
+    "run": "https://github.com/KingProtea99/module-progression/actions/runs/53167014540",
     "date": "2027-01-01"
    },
-   "latest": "0.1.2",
+   "latest": "0.1.3",
    "versions": [
+    {
+     "version": "0.1.3",
+     "tag": "v0.1.3",
+     "commit": "6eb1513e0727692def19accd24465cd37f7cfd6f",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.2",
      "tag": "v0.1.2",
@@ -2569,11 +2810,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-quest/actions/runs/53151836494",
+    "run": "https://github.com/KingProtea99/module-quest/actions/runs/53166837792",
     "date": "2027-01-01"
    },
-   "latest": "0.2.1",
+   "latest": "0.2.2",
    "versions": [
+    {
+     "version": "0.2.2",
+     "tag": "v0.2.2",
+     "commit": "c13a990090447affa2ae4ee20eadd59edd3f3195",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.2.1",
      "tag": "v0.2.1",
@@ -2668,11 +2925,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-scoreboard/actions/runs/53148264966",
+    "run": "https://github.com/KingProtea99/module-scoreboard/actions/runs/53167028067",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "3233bb05521401bf3e0d8f4d05520c24ebc97572",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -2716,7 +2989,7 @@
    "category": "match",
    "features": [
     "Title, menu, pause and results",
-    "LAN, address and Steam rooms",
+    "Rooms by code, LAN, address or Steam",
     "Lobby: ready, chat, block and report",
     "Replace any screen with your own"
    ],
@@ -2732,7 +3005,7 @@
      "summary": "타이틀부터 결과까지 매치에 필요한 모든 화면",
      "features": [
       "타이틀, 메뉴, 일시 정지, 결과",
-      "LAN, 주소, Steam 방",
+      "방 코드, LAN, 주소, Steam으로 참가",
       "준비, 채팅, 차단과 신고가 있는 로비",
       "원하는 화면만 교체"
      ]
@@ -2746,14 +3019,86 @@
    ],
    "icon": "ui",
    "license": "MIT",
-   "complete": false,
+   "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-screens/actions/runs/52525480995",
-    "date": "2026-12-29"
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-screens/actions/runs/53236499025",
+    "date": "2027-01-02"
    },
-   "latest": "0.5.1",
+   "latest": "0.6.0",
    "versions": [
+    {
+     "version": "0.6.0",
+     "tag": "v0.6.0",
+     "commit": "641507d385336d183bcbd73a839fc254941aa35d",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game",
+       "version": "0.2"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      },
+      {
+       "name": "loc",
+       "version": "0.2"
+      },
+      {
+       "name": "settings",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1.6"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.5.2",
+     "tag": "v0.5.2",
+     "commit": "fee4e83f4cc70e408daf0b966ac6863df2257cde",
+     "engine": "0.9",
+     "requires": [
+      {
+       "name": "game",
+       "version": "0.2"
+      },
+      {
+       "name": "ui",
+       "version": "0.1"
+      },
+      {
+       "name": "loc",
+       "version": "0.2"
+      },
+      {
+       "name": "settings",
+       "version": "0.1"
+      },
+      {
+       "name": "input",
+       "version": "0.1"
+      },
+      {
+       "name": "session",
+       "version": "0.1.6"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.5.1",
      "tag": "v0.5.1",
@@ -3091,11 +3436,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-shop/actions/runs/53151828571",
+    "run": "https://github.com/KingProtea99/module-shop/actions/runs/53167041715",
     "date": "2027-01-01"
    },
-   "latest": "0.1.2",
+   "latest": "0.1.3",
    "versions": [
+    {
+     "version": "0.1.3",
+     "tag": "v0.1.3",
+     "commit": "b5704da38a7af1cb46ded829fb1e9d2620cd756b",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.2",
      "tag": "v0.1.2",
@@ -3344,11 +3705,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-turns/actions/runs/53148271889",
+    "run": "https://github.com/KingProtea99/module-turns/actions/runs/53167053894",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "e5032362b7f60c0297caff175169705339f92374",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -3432,12 +3809,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-upgrades/actions/runs/52561251598",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-upgrades/actions/runs/53167066658",
+    "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "29f37ff9009f4d55d58b646b186c12c698b84bab",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
@@ -3584,11 +3977,27 @@
    "complete": true,
    "tested": {
     "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-voting/actions/runs/53148279146",
+    "run": "https://github.com/KingProtea99/module-voting/actions/runs/53167080605",
     "date": "2027-01-01"
    },
-   "latest": "0.1.1",
+   "latest": "0.1.2",
    "versions": [
+    {
+     "version": "0.1.2",
+     "tag": "v0.1.2",
+     "commit": "f5d1a06bf0e80945241c4d5be91a04e593037bf0",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -3672,12 +4081,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.74",
-    "run": "https://github.com/KingProtea99/module-waves/actions/runs/52561250772",
-    "date": "2026-12-29"
+    "engine": "0.9.101",
+    "run": "https://github.com/KingProtea99/module-waves/actions/runs/53167095013",
+    "date": "2027-01-01"
    },
-   "latest": "0.1.0",
+   "latest": "0.1.1",
    "versions": [
+    {
+     "version": "0.1.1",
+     "tag": "v0.1.1",
+     "commit": "41c341176eb2c93f5a490c8066600d0b3601f69b",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.0",
      "tag": "v0.1.0",
