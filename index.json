@@ -320,6 +320,142 @@
    ]
   },
   {
+   "name": "board",
+   "repo": "https://github.com/KingProtea99/module-board",
+   "author": "KingProtea99",
+   "title": "Dice Board",
+   "summary": "A dice board game: take turns, roll and move along squares written as text",
+   "category": "match",
+   "features": [
+    "Boards written as text, no code",
+    "Move, miss a turn, coins and roll again",
+    "Turns and a winner",
+    "Board screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "글로 쓴 칸 위를 차례로 주사위 굴려 가는 보드게임",
+     "features": [
+      "코드 없이 글로 쓰는 판",
+      "이동, 쉬기, 코인, 한 번 더",
+      "차례와 우승",
+      "보드 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "party",
+    "board",
+    "dice",
+    "minigame",
+    "turns"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-board/actions/runs/53256180667",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "e672d97be6c865dca4aab55ddbb41404581c3ba2",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "bracket",
+   "repo": "https://github.com/KingProtea99/module-bracket",
+   "author": "KingProtea99",
+   "title": "Tournament Bracket",
+   "summary": "A knockout tournament: random draw, byes, one match at a time, a champion",
+   "category": "match",
+   "features": [
+    "Random or fixed draw",
+    "Any number from 2 to 32, with byes",
+    "Winners move up to a champion",
+    "Bracket screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "대진 추첨, 부전승, 한 경기씩 진행해 우승자를 가리는 토너먼트",
+     "features": [
+      "무작위 또는 순서대로 대진",
+      "2~32명, 부전승",
+      "승자가 올라가 우승",
+      "대진표 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "tournament",
+    "party",
+    "match",
+    "bracket",
+    "versus"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-bracket/actions/runs/53256185172",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "5a96432534a62f5a742770f668416756b7b49cb1",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "camrig",
    "repo": "https://github.com/KingProtea99/module-camrig",
    "author": "KingProtea99",
@@ -584,6 +720,73 @@
    ]
   },
   {
+   "name": "cards",
+   "repo": "https://github.com/KingProtea99/module-cards",
+   "author": "KingProtea99",
+   "title": "Card Deck",
+   "summary": "A shared card deck: shuffle, deal hands, draw, play and take from a player",
+   "category": "match",
+   "features": [
+    "Decks written as text, no code",
+    "Same deal on every machine",
+    "Draw, play, discard and take",
+    "Hand and table screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "함께 쓰는 카드 덱: 섞기, 나눠 주기, 뽑기, 내기, 다른 사람 패에서 가져오기",
+     "features": [
+      "코드 없이 글로 쓰는 덱",
+      "모든 기기에서 같은 패",
+      "뽑기, 내기, 버리기, 가져오기",
+      "손패와 테이블 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "card",
+    "board",
+    "party",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-cards/actions/runs/53256166440",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "e1f7d3b8965edb1fda7b6a2e432c4dfa7d6652a5",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "checkpoint",
    "repo": "https://github.com/KingProtea99/module-checkpoint",
    "author": "KingProtea99",
@@ -681,7 +884,7 @@
    "summary": "Attack chains with input windows, cancels on hit and exact hit timing",
    "category": "combat",
    "features": [
-    "Moves and chains written as text",
+    "Moves and chains on a timeline",
     "Early presses are remembered",
     "Cancels that need a hit",
     "Attack speed and staggers",
@@ -702,7 +905,7 @@
     "ko": {
      "summary": "입력 타이밍, 적중 시 캔슬, 정확한 타격 시점을 갖춘 연속 공격",
      "features": [
-      "글로 쓰는 동작과 연속기",
+      "타임라인에서 만드는 동작과 연속기",
       "조금 일찍 눌러도 기억하는 선입력",
       "맞혀야 이어지는 캔슬",
       "공격 속도와 경직",
@@ -721,12 +924,28 @@
    "license": "MIT",
    "complete": true,
    "tested": {
-    "engine": "0.9.101",
-    "run": "https://github.com/KingProtea99/module-combo/actions/runs/53166915947",
-    "date": "2027-01-01"
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-combo/actions/runs/53256809010",
+    "date": "2027-01-02"
    },
-   "latest": "0.1.1",
+   "latest": "0.2.0",
    "versions": [
+    {
+     "version": "0.2.0",
+     "tag": "v0.2.0",
+     "commit": "16024777f9ad7ed0a4ee6c3a3c23f65b4b99316b",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.1.1",
      "tag": "v0.1.1",
@@ -1097,7 +1316,8 @@
     "Choices, flags and events",
     "Portraits with faces and poses",
     "Log and skip",
-    "Ready-made dialogue box"
+    "Ready-made dialogue box",
+    "Conversations and quests as a graph"
    ],
    "contents": [
     "ui",
@@ -1114,7 +1334,8 @@
       "선택지, 플래그, 이벤트",
       "표정과 포즈가 있는 캐릭터 그림",
       "지난 대화 기록과 건너뛰기",
-      "바로 쓰는 대화 상자"
+      "바로 쓰는 대화 상자",
+      "대화와 퀘스트를 잇는 그래프 편집기"
      ]
     }
    },
@@ -1126,13 +1347,69 @@
    "icon": "ui",
    "license": "MIT",
    "complete": true,
-   "tested": {
-    "engine": "0.9.115",
-    "run": "https://github.com/KingProtea99/module-dialogue/actions/runs/53213558024",
-    "date": "2027-01-01"
-   },
-   "latest": "0.7.4",
+   "tested": {},
+   "latest": "0.8.2",
    "versions": [
+    {
+     "version": "0.8.2",
+     "tag": "v0.8.2",
+     "commit": "f13e958b2149c6854e6f935c1977c7a0ed2b6ad6",
+     "engine": "0.9.122",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.8.1",
+     "tag": "v0.8.1",
+     "commit": "00fc1ceae924ef79d3983e47bf30a946c764359e",
+     "engine": "0.9.122",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
+    {
+     "version": "0.8.0",
+     "tag": "v0.8.0",
+     "commit": "310969a3a344b33449e31d68f5b25fd7e9175929",
+     "engine": "0.9.122",
+     "requires": [
+      {
+       "name": "asset",
+       "version": "0.20"
+      },
+      {
+       "name": "ui",
+       "version": "0.10.2"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    },
     {
      "version": "0.7.4",
      "tag": "v0.7.4",
@@ -1902,7 +2179,11 @@
    "icon": "gameplay",
    "license": "MIT",
    "complete": true,
-   "tested": {},
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-loot/actions/runs/53253328798",
+    "date": "2027-01-02"
+   },
    "latest": "0.2.0",
    "versions": [
     {
@@ -2882,6 +3163,74 @@
    ]
   },
   {
+   "name": "quiz",
+   "repo": "https://github.com/KingProtea99/module-quiz",
+   "author": "KingProtea99",
+   "title": "Quiz",
+   "summary": "Timed questions written as text, with shuffled answers and speed points",
+   "category": "match",
+   "features": [
+    "Questions written as text, no code",
+    "Shuffled answers and a timer",
+    "Points for speed",
+    "Quiz screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "시간 제한 퀴즈, 섞이는 보기, 빠를수록 높은 점수",
+     "features": [
+      "코드 없이 글로 쓰는 문제",
+      "섞이는 보기와 제한 시간",
+      "속도 점수",
+      "퀴즈 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "party",
+    "quiz",
+    "minigame",
+    "score",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-quiz/actions/runs/53256175998",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "3423d70569d4fac0e48a6b487c3dd8a4db03db58",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
    "name": "scoreboard",
    "repo": "https://github.com/KingProtea99/module-scoreboard",
    "author": "KingProtea99",
@@ -3654,6 +4003,73 @@
      "commit": "83c05f0211c2edd8c7c529a620ca4bd120d8d5f6",
      "engine": "0.9",
      "requires": [],
+     "docs": {
+      "en": "docs/index.md"
+     },
+     "checks": {}
+    }
+   ]
+  },
+  {
+   "name": "teams",
+   "repo": "https://github.com/KingProtea99/module-teams",
+   "author": "KingProtea99",
+   "title": "Teams",
+   "summary": "Who is on which side, kept even, with team scores and a winner",
+   "category": "match",
+   "features": [
+    "Teams written as text, no code",
+    "Even random teams",
+    "Team scores and a target",
+    "Team screen"
+   ],
+   "contents": [
+    "ui",
+    "demo",
+    "system"
+   ],
+   "cover": "media/cover.png",
+   "clip": "media/demo.webp",
+   "with": [],
+   "text": {
+    "ko": {
+     "summary": "누가 어느 팀인지, 인원 맞추기, 팀 점수와 승리",
+     "features": [
+      "코드 없이 글로 쓰는 팀",
+      "고른 무작위 팀 나누기",
+      "팀 점수와 목표 점수",
+      "팀 화면"
+     ]
+    }
+   },
+   "tags": [
+    "multiplayer",
+    "team",
+    "lobby",
+    "score",
+    "ui"
+   ],
+   "icon": "gameplay",
+   "license": "MIT",
+   "complete": true,
+   "tested": {
+    "engine": "0.9.115",
+    "run": "https://github.com/KingProtea99/module-teams/actions/runs/53256171002",
+    "date": "2027-01-02"
+   },
+   "latest": "0.1.0",
+   "versions": [
+    {
+     "version": "0.1.0",
+     "tag": "v0.1.0",
+     "commit": "8c8138b92b06c113dd0dfd42f19c243513ac5246",
+     "engine": "0.9.74",
+     "requires": [
+      {
+       "name": "sim",
+       "version": "0.1"
+      }
+     ],
      "docs": {
       "en": "docs/index.md"
      },
