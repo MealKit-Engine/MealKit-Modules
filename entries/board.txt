@@ -1,0 +1,4 @@
+@format module-entry 1
+name board
+repo https://github.com/KingProtea99/module-board
+author KingProtea99
