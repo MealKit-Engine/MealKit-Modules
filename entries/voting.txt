@@ -1,4 +1,4 @@
 @format module-entry 1
 name voting
-repo https://github.com/KingProtea99/module-voting
+repo https://github.com/MealKit-Engine/module-voting
 author KingProtea99

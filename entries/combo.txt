@@ -1,4 +1,4 @@
 @format module-entry 1
 name combo
-repo https://github.com/KingProtea99/module-combo
+repo https://github.com/MealKit-Engine/module-combo
 author KingProtea99

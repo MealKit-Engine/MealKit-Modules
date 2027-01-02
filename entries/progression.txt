@@ -1,4 +1,4 @@
 @format module-entry 1
 name progression
-repo https://github.com/KingProtea99/module-progression
+repo https://github.com/MealKit-Engine/module-progression
 author KingProtea99

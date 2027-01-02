@@ -1,4 +1,4 @@
 @format module-entry 1
 name bracket
-repo https://github.com/KingProtea99/module-bracket
+repo https://github.com/MealKit-Engine/module-bracket
 author KingProtea99

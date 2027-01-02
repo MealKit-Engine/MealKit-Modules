@@ -1,4 +1,4 @@
 @format module-entry 1
 name minimap
-repo https://github.com/KingProtea99/module-minimap
+repo https://github.com/MealKit-Engine/module-minimap
 author KingProtea99

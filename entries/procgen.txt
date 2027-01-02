@@ -1,4 +1,4 @@
 @format module-entry 1
 name procgen
-repo https://github.com/KingProtea99/module-procgen
+repo https://github.com/MealKit-Engine/module-procgen
 author KingProtea99

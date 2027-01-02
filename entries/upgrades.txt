@@ -1,4 +1,4 @@
 @format module-entry 1
 name upgrades
-repo https://github.com/KingProtea99/module-upgrades
+repo https://github.com/MealKit-Engine/module-upgrades
 author KingProtea99

@@ -1,4 +1,4 @@
 @format module-entry 1
 name teams
-repo https://github.com/KingProtea99/module-teams
+repo https://github.com/MealKit-Engine/module-teams
 author KingProtea99

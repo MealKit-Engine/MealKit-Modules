@@ -1,4 +1,4 @@
 @format module-entry 1
 name outfits
-repo https://github.com/KingProtea99/module-outfits
+repo https://github.com/MealKit-Engine/module-outfits
 author KingProtea99

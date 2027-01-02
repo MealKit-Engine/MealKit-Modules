@@ -1,4 +1,4 @@
 @format module-entry 1
 name affinity
-repo https://github.com/KingProtea99/module-affinity
+repo https://github.com/MealKit-Engine/module-affinity
 author KingProtea99

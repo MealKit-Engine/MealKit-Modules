@@ -1,5 +1,5 @@
 @format module-entry 1
 name matchflow
-repo https://github.com/KingProtea99/module-matchflow
+repo https://github.com/MealKit-Engine/module-matchflow
 author KingProtea99
 needs 0.3.2 0.9.74

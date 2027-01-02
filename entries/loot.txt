@@ -1,4 +1,4 @@
 @format module-entry 1
 name loot
-repo https://github.com/KingProtea99/module-loot
+repo https://github.com/MealKit-Engine/module-loot
 author KingProtea99

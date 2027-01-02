@@ -1,4 +1,4 @@
 @format module-entry 1
 name turns
-repo https://github.com/KingProtea99/module-turns
+repo https://github.com/MealKit-Engine/module-turns
 author KingProtea99

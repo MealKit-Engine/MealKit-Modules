@@ -1,4 +1,4 @@
 @format module-entry 1
 name mechanisms
-repo https://github.com/KingProtea99/module-mechanisms
+repo https://github.com/MealKit-Engine/module-mechanisms
 author KingProtea99

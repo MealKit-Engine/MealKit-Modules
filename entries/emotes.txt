@@ -1,4 +1,4 @@
 @format module-entry 1
 name emotes
-repo https://github.com/KingProtea99/module-emotes
+repo https://github.com/MealKit-Engine/module-emotes
 author KingProtea99
