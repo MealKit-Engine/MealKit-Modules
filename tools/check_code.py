@@ -36,7 +36,8 @@ def configure(engine, build):
     commands = os.path.join(build, "compile_commands.json")
     if not os.path.isfile(commands):
         r = subprocess.run(["cmake", "-S", engine, "-B", build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=RelWithDebInfo", "-DMEALKIT_BUILD_KIND=Editor",
-                            "-DMEALKIT_LINUX_FRONTEND=ON", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++"],
+                            "-DMEALKIT_LINUX_FRONTEND=ON", "-DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON",  # the flags would name a file nobody built
+                            "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON", "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++"],
                            capture_output=True, text=True)
         if r.returncode:
             sys.exit(f"the engine's Editor configuration failed:\n{(r.stdout + r.stderr)[-4000:]}")
