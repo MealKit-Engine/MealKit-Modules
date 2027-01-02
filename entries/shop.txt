@@ -1,4 +1,4 @@
 @format module-entry 1
 name shop
-repo https://github.com/KingProtea99/module-shop
+repo https://github.com/MealKit-Engine/module-shop
 author KingProtea99

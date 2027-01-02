@@ -73,7 +73,7 @@ Add `entries/<name>.txt` in a pull request:
 ```
 @format module-entry 1
 name cooldown
-repo https://github.com/KingProtea99/module-cooldown
+repo https://github.com/MealKit-Engine/module-cooldown
 author KingProtea99
 ```
 

@@ -1,4 +1,4 @@
 @format module-entry 1
 name vehicle
-repo https://github.com/KingProtea99/module-vehicle
+repo https://github.com/MealKit-Engine/module-vehicle
 author KingProtea99

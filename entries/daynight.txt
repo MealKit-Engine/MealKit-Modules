@@ -1,4 +1,4 @@
 @format module-entry 1
 name daynight
-repo https://github.com/KingProtea99/module-daynight
+repo https://github.com/MealKit-Engine/module-daynight
 author KingProtea99

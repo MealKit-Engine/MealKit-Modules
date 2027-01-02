@@ -1,4 +1,4 @@
 @format module-entry 1
 name health
-repo https://github.com/KingProtea99/module-health
+repo https://github.com/MealKit-Engine/module-health
 author KingProtea99
